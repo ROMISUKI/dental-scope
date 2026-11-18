@@ -1,129 +1,67 @@
-# Dental Scope
+# Dental Scope · 32-Tooth CBCT Offline Edition
 
-[![Ownit](https://ownit.ownit-worker.workers.dev/badge/Yoosseph/dental-scope.svg)](https://ownit.ownit-worker.workers.dev/Yoosseph/dental-scope)
-[![CI](https://github.com/Yoosseph/dental-scope/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yoosseph/dental-scope/actions/workflows/ci.yml)
-[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fdental-scope.com&label=dental-scope.com)](https://dental-scope.com/)
-[![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Content licence: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
-[![3D models licence: CC BY-SA 2.1 JP](https://img.shields.io/badge/3D%20models-CC%20BY--SA%202.1%20JP-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en)
-[![Content status: draft, pending expert review](https://img.shields.io/badge/content-draft%2C%20pending%20expert%20review-orange.svg)](docs/content.md)
-[![Dental reviewers wanted](https://img.shields.io/badge/dental%20reviewers-wanted-brightgreen.svg)](CONTRIBUTING.md#content-contributions)
+[English](#english) · [简体中文](#简体中文) · [Credits and licenses / 署名与许可](#credits-and-licenses--署名与许可)
 
-**Explore Dental Anatomy in 3D.**
+## English
 
-Dental Scope is an open-source, interactive 3D dental anatomy explorer. Start with the whole mouth (jaws, gingiva, the complete permanent dentition, nerves and the temporomandibular joints) and move all the way down to the enamel, dentin, pulp chamber and root canals of a single tooth.
+An unofficial fork of [Dental Scope][upstream], maintained by 段小段 (ROMISUKI). This edition replaces the outer tooth and pulp models at all **32 permanent tooth positions** with geometry derived from ToothFairy3 CBCT segmentations. The soft-light rendering smooths the appearance of the tooth surfaces and tissue boundaries without changing the meshes.
 
-> Educational anatomical reference. Not intended for diagnosis or treatment.
+### Download and use
 
-![Dental Scope overview](docs/screenshots/overview.png)
+1. [Download the standalone HTML (about 27 MB)][download], or visit the [v1.0.0 release page][release] for the checksum and release notes.
+2. Open the downloaded file in a recent version of Chrome or Edge. No installation, local server or internet connection is required to use the viewer.
+3. Choose **English** or **中文** in the top-right language menu. Select a tooth to explore its layers and pulp, or use the section controls to inspect a cross-section.
 
-| Inside a tooth | Cross-section through the arch | Dissected anatomy |
-|---|---|---|
-| ![Root canals of tooth 36](docs/screenshots/tooth-canals.png) | ![Axial section through the lower crowns](docs/screenshots/section-axial.png) | ![Dissected anatomy](docs/screenshots/exploded.png) |
+The offline viewer also includes tooth search and numbering, five dissection levels, tissue separation, camera presets, a guided tour and a quiz.
 
-<p align="center"><img src="docs/screenshots/mobile.png" alt="Dental Scope on a phone" width="260"></p>
+### What the models represent
 
-## Features
+- **F011** supplies 27 tooth positions; **F037** supplies FDI **18, 28, 33, 38 and 48**. Each tooth and its pulp come from paired labels for the same tooth. No raw CT scans or segmentation files are included.
+- The teeth are fitted into the upstream atlas. This is **not** a full-mouth reconstruction of one patient. Enamel, dentin, cementum, periodontal ligament and the display boundary between the pulp chamber and canals are modeled estimates; unresolved branches and apical foramina were not invented.
+- The CBCT-derived models are shared for **noncommercial** use under CC BY-NC-SA 4.0. The viewer is for education, not diagnosis, treatment planning or clinical measurement.
 
-- **Mouth → jaw → dentition → tooth → tissue.** One continuous scene; no separate "tooth viewer".
-- **All 32 permanent teeth**, individually selectable, named anatomically, with **FDI, Universal and Palmer** numbering (switchable).
-- **Inside every tooth:** enamel, coronal and radicular dentin, cementum, periodontal ligament, pulp chamber with pulp horns, and one canal per root in its most common configuration (e.g. MB2 in maxillary first molars, two mesial canals in mandibular first molars). Five dissection levels peel the tooth layer by layer.
-- **Dissection** at two levels: the whole mouth (*Dissect anatomy*: jaws apart, gum and teeth lifted off in clean tiers, bone see-through so the nerves and vessels stay where they run) and a single tooth (*Separate layers*: enamel shell, dentin, pulp and canals apart).
-- **Cross-sections:** sagittal, coronal, axial or view-aligned planes; inside a tooth they switch to mesiodistal, buccolingual and horizontal. Cut surfaces render as solid tissue, so enamel thickness, dentin and pulp read clearly, across all 32 teeth at once.
-- **Search** by name, tooth number in any system (`11`, `#8`, `UR6`, `fdi 36`), tissue, synonym (`gums`, `wisdom tooth`, `IAN`, `cuspid`).
-- **Layers** for 19 dental categories with show, show-only, translucent and hide; plus hide/ghost/isolate per structure and a full hierarchy tree.
-- **Premium camera:** arcing focus transitions, bounding-box framing, eight view presets including occlusal views, optical centre that stays clear of panels.
-- **Labels** that anchor to anatomy, declutter by priority, hide when occluded or too small, and select on click.
-- **Deep links:** `/tooth/36`, `/tooth/36/dissect`, `/structure/inferior-alveolar-nerve-left`.
-- **Shareable credits popup:** `/credits/` opens the credits over the 3D explorer. Translated links are `/credits/sv/`, `/credits/de/`, `/credits/es/` and `/credits/la/`; relative-base builds use `#/credits/`.
-- **English, Swedish, German, Spanish and Latin:** switch with the flags at the top (Latin has no country, so it gets a Roman SPQR vexillum). Everything is translated by hand, including anatomical names, descriptions, search terms and the about page (`/about/sv/`, `/about/de/`, `/about/es/`, `/about/la/`). Add `?lang=sv`, `de`, `es` or `la` to a link to open it in that language. Latin uses Terminologia Anatomica names and a Neo-Latin interface. Translations live in `src/i18n/` and `src/content/<lang>/`.
-- **Honest data:** every structure shows whether it is *source*, *derived*, *modeled*, *atlas* or *schematic* geometry; all text shows its review status.
-- **Responsive** (bottom sheets on phones), **keyboard-accessible** (tree view, shortcuts, focus rings), **reduced-motion** aware, light and dark themes.
-- **Fast:** ≈3.4 MB of compressed geometry for first paint, the rest streams in; ≈330 KB per tooth's internal anatomy on average, loaded on demand; render-on-demand loop.
+The `main` branch retains the upstream web application code. The CBCT offline edition is the **HTML release asset**, not the automatically generated GitHub “Source code” archives. For the upstream web application and its build instructions, see the [original README][upstream-readme].
 
-The dental feedback additions include nerve passage views, a Nerves & muscles transparency preset, sourced canal-count tables for every permanent tooth type, additional cranial nerves and an illustrative TMJ opening control. Scope, sources and the server review checklist are in [docs/feedback-anatomy.md](docs/feedback-anatomy.md).
+## 简体中文
 
-## Tech stack
+这是 [Dental Scope][upstream] 的非官方 Fork，由 **段小段（ROMISUKI）** 维护。本版用 ToothFairy3 的 CBCT 分割标注，替换了 **32 颗恒牙**的牙体外形与牙髓模型。柔光处理让牙面和组织交界的视觉过渡更平滑，不改变原网格。
 
-Vite · React 19 · TypeScript (strict) · Three.js (imperative engine) · Zustand · glTF + meshopt compression.
-Asset pipeline: Python (NumPy, SciPy, scikit-image, trimesh) + glTF Transform.
+### 下载与使用
 
-## Getting started
+1. [下载单文件 HTML（约 27 MB）][download]，或在 [v1.0.0 发布页][release]查看校验值和版本说明。
+2. 下载后用新版 Chrome 或 Edge 打开。查看模型无需安装软件、启动本地服务器或联网。
+3. 右上角可切换 **English** 或 **中文**。选择一颗牙后，可逐层观察内部结构和牙髓，也可以用剖切控件查看截面。
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-```
+离线版还保留牙位搜索与编号切换、五级解剖、组织分离、预设视角、导览和测验。
 
-```bash
-npm test           # unit tests (Vitest)
-npm run typecheck
-npm run typecheck:tests # TypeScript checks for tests and Vite config
-npm run lint       # ESLint (type-aware rules on src/**)
-npm run build      # static site in dist/ (includes a 404.html SPA fallback)
-npx playwright install chromium # once, for browser tests
-npm run test:e2e   # desktop and phone flows against the production build
-```
+### 模型范围与限制
 
-Browser regressions cover selection/dissection Back and Forward, search focus and dismissal, layer scrolling, primary dentition, mobile reading trays, failed-download retry and credits links. CI installs Chromium and runs these after the production build; failed runs retain traces and screenshots in `test-results/`.
+- **F011** 提供 27 颗牙，**F037** 提供 FDI **18、28、33、38、48**。每颗牙的牙体和牙髓取自同一颗牙的配对标注；成品不附原始 CT 或分割文件。
+- 将牙齿放入原图谱是为了教学展示，**不是同一患者的全口重建**。釉质、牙本质、牙骨质、牙周膜，以及髓室与根管的显示分界均为建模估计；未补画标注中无法分辨的细支或根尖孔。
+- CBCT 派生模型按 CC BY-NC-SA 4.0 分享，供**非商业**使用。应用仅供教学，不用于诊断、治疗计划或临床测量。
 
-The built site is fully static. For a sub-path deployment set `DS_BASE`, e.g. `DS_BASE=/dental-scope/ npm run build`; with a relative base (`DS_BASE=./`) deep links switch to hash URLs (`#/tooth/36`) so the build works from any folder. Set `VITE_DS_REPO_URL` to link the “Made by Yoseph” credit and the About dialog to the repository; when it is unset the credit is plain text, so a build never advertises a private repository. The live site is deployed by Vercel from `main`; set `VITE_DS_REPO_URL` and `DS_SITE_URL` in the Vercel project's environment variables.
+`main` 保留原站应用代码。CBCT 离线版请下载 Releases 中的 **HTML 附件**；GitHub 自动生成的「Source code」压缩包不是这个离线版本。原站开发与构建方式见[上游原 README][upstream-readme]。
 
-Set `DS_SITE_URL` to the public address of the deployment (e.g. `https://user.github.io/dental-scope/`) to add canonical URLs, social-preview tags with `og-image.png`, structured data and `sitemap.xml`. On Vercel, set it in the project's environment variables. Every build also writes `robots.txt` and a static entry page per tooth (`tooth/36/`) so those deep links return their own title and description instead of the 404 fallback. Crawlers only read `robots.txt` at the domain root, so for a project site under a sub-path submit `sitemap.xml` in the search engine's webmaster tools instead.
+## Credits and licenses / 署名与许可
 
-Every build also writes a text-first guide page for every tooth and structure in all five languages: English at the root (`teeth/36-mandibular-left-first-molar/`), the others under `sv/`, `de/`, `es/` and `la/` with translated slugs (`sv/tander/36-vanster-forsta-molar-i-underkaken/`). A guide page stays `noindex` until its own text reaches 150 words (`MIN_INDEX_WORDS` in `src/app/guide.ts`); only indexable pages go into `sitemap.xml`, with hreflang links between their language versions. Once a tooth's English guide page is indexable, the matching explorer entry page (`tooth/36/`) leaves the index so the two don't compete. Vercel preview deployments (or any build with `DS_PREVIEW=1`) are `noindex` everywhere and `robots.txt` blocks all crawlers.
+| Source / 来源 | Contribution and license / 用途与许可 |
+| --- | --- |
+| [Dental Scope][upstream] · Yoseph and contributors / 原项目作者与贡献者 | Upstream web application and educational content / 原站应用与教学内容。Code / 代码：[MIT](LICENSE)；educational text and adapted translations / 教学文字与适配译文：[CC BY-SA 4.0][by-sa]。See [upstream credits](CREDITS.md) and [asset notes](docs/assets.md) / 详见上游署名及素材说明。 |
+| [ToothFairy3 · Ditto](https://ditto.ing.unimore.it/toothfairy3/) · [Grand Challenge](https://toothfairy3.grand-challenge.org/dataset) | Paired CT segmentation labels used to derive the tooth and pulp meshes / 生成牙体和牙髓网格所用的 CBCT 配对分割标注。Derived meshes / 派生网格：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。 |
+| [BodyParts3D · DBCLS](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) · [3.0 mirror used upstream / 上游采用的 3.0 镜像](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D) | Retained atlas geometry, including jaws and skull / 沿用的颌骨、颅骨等图谱模型：[CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en)。[Database paper / 数据库论文](https://academic.oup.com/nar/article/37/suppl_1/D782/1000752)。 |
+| [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) · Lluís Vinent and contributors / 贡献者 | Source for selected nerve and vessel paths fitted by upstream Dental Scope / 上游 Dental Scope 用于拟合部分神经血管路径的来源：[CC BY-SA 4.0][by-sa]。 |
+| 段小段（ROMISUKI） | Mesh extraction, smoothing, display layers, atlas fitting, bilingual offline packaging and rendering adjustments / 网格提取与平滑、显示分层、图谱适配、中英离线打包与渲染调整。 |
 
-### Keyboard
+**Bundled libraries / 随 HTML 分发的库（MIT）:** [React, React DOM & Scheduler](https://github.com/facebook/react), [Three.js](https://threejs.org/), [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh), [Zustand](https://github.com/pmndrs/zustand), [meshoptimizer decoder / 解码器](https://github.com/zeux/meshoptimizer).
 
-`/` search · `Esc` clear / leave tooth · `F` focus · `I` isolate · `H` hide · `G` ghost · `D` inside tooth · `[` `]` dissection level · `E` dissect anatomy / separate tooth layers · `C` section · `L` labels · arrows orbit · `+` `−` zoom · `R` reset
+**Bundled fonts / 随 HTML 分发的字体（[SIL OFL 1.1](https://openfontlicense.org/)）:** [Inter Tight](https://fonts.google.com/specimen/Inter+Tight), [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [Source Serif 4](https://github.com/adobe-fonts/source-serif), packaged via [Fontsource](https://fontsource.org/) / 通过 Fontsource 打包。
 
-## Architecture
+**Data and teaching references / 数据与教学引用:** [ToothFairy3 dataset paper / 数据论文](https://papers.miccai.org/miccai-2026/1066-Paper0853.html), [CVPR](https://doi.org/10.1109/CVPR52734.2025.00494), [IEEE Access](https://doi.org/10.1109/ACCESS.2024.3408629), [additional challenge citation / 挑战页补充引用](https://doi.org/10.1016/j.media.2026.104095), and the upstream canal-count references / 上游根管计数参考：[Monsarrat et al.](https://doi.org/10.1371/journal.pone.0165329) and [Al-Qudah et al.](https://doi.org/10.1038/s41598-023-34134-7).
 
-```
-src/
-  app/       routing, search/sharing metadata, repository link
-  anatomy/   structure registry, tooth tables, notation     ← anatomy is data
-  content/   educational text (JSON) + resolver
-  search/    index + scorer
-  state/     Zustand store, pure visibility resolver
-  engine/    Three.js engine: loading, materials, picking, camera, explode, section, labels
-  ui/        React panels (no per-frame rendering)
-  modes/     Explore + Quiz (learn/compare still scaffolds)
-tools/pipeline/   BodyParts3D → production GLB
-```
+The full license texts and source notices are in **About → Licenses / Sources** in the HTML. The [release notes][release] also credit the tools used only for processing, building and testing. / 完整许可正文与来源见 HTML 内「**关于 → 许可／来源**」；仅用于处理、构建和验收的工具另列于[发布说明][release]。
 
-- React renders the chrome; the engine owns Three.js and subscribes to the store. Nothing re-renders React per frame.
-- One pure function decides every mesh's visibility (categories, hide/ghost, isolation, dissection level, section) and accepts extra filters: the hook for future timeline and procedure modes.
-- Loading is staged: jaws & teeth → skull & muscles → nerves & vessels → a tooth's internals on demand.
-
-Details and a handoff guide (commands, runtime flows, where to start): [docs/architecture.md](docs/architecture.md). Data research: [docs/dental-data-research.md](docs/dental-data-research.md).
-
-## Anatomical data and attribution
-
-3D anatomy is derived from **BodyParts3D**, © The Database Center for Life Science, licensed under [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Third molars, alveolar bone and TMJ regions are derived from it; internal tooth anatomy is modeled inside each real tooth shape. Most nerves and vessels follow the [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) atlas (CC BY-SA 4.0), fitted onto these jaws; the superior alveolar nerves, the inferior alveolar vein, the pterygoid plexus and the joint discs are schematic. See [CREDITS.md](CREDITS.md) and [docs/assets.md](docs/assets.md); the statements in the app's About dialog are sourced in [docs/sources.md](docs/sources.md).
-
-## Roadmap
-
-Actionable follow-ups from dental feedback: [feedback TODOs](docs/feedback-todos.md).
-
-- [ ] Expert review of all educational text (see [docs/content.md](docs/content.md))
-- [x] Atlas nerve and vessel paths (Z-Anatomy, CC BY-SA 4.0)
-- [ ] CBCT-derived canals where licences allow
-- [x] Primary dentition and an eruption timeline (schematic mixed-dentition stages; expert review pending)
-- [x] Quiz mode: identify all 32 permanent teeth on the separated board (shuffled positions, hints, show answer, answer-safe surface and section inspection, score)
-- [ ] Learn mode: guided lessons as data
-- [ ] Compare mode: two teeth side by side
-- [ ] Salivary glands, tongue and oral mucosa
-- [ ] Procedure modules: caries, restoration, root canal treatment, crown, implant, extraction, orthodontic movement, impaction
-- [ ] Anatomical variation (e.g. C-shaped canals, extra roots)
-- [ ] Localisation
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Reviews of the anatomical text by dental professionals are especially welcome.
-
-## Licence
-
-- Code: [MIT](LICENSE)
-- 3D models (`public/models/`): CC BY-SA 2.1 JP (derived from BodyParts3D)
-- Educational text (`src/content/`): CC BY-SA 4.0
+[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-offline-v1.0.0/Dental-Scope-ToothFairy3-32-Offline.html
+[release]: https://github.com/ROMISUKI/dental-scope/releases/tag/tf3-32-offline-v1.0.0
+[upstream]: https://github.com/Yoosseph/dental-scope/tree/dc5b454bb678971fef8e7f0b343c0c95771f8078
+[upstream-readme]: https://github.com/Yoosseph/dental-scope/blob/dc5b454bb678971fef8e7f0b343c0c95771f8078/README.md
+[by-sa]: https://creativecommons.org/licenses/by-sa/4.0/
