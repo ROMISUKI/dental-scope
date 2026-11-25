@@ -35,7 +35,7 @@ import {
 } from '../i18n/anatomy.ts';
 
 /** Translated names as extra search terms. */
-const nameTerms = (n: Names) => [n.sv, n.de, n.es, n.la];
+const nameTerms = (n: Names) => [n.sv, n.de, n.es, n.la, n.zh];
 
 const QUADRANT_GROUP: Record<number, string> = {
   1: 'upper-right-quadrant',
@@ -78,7 +78,7 @@ export class Registry {
       const meshes = (d.meshes ?? []).filter((m) => this.meshInfo(m));
       const kind = d.kind ?? (d.landmark ? 'landmark' : meshes.length ? 'mesh' : 'group');
       const info = meshes[0] ? this.meshInfo(meshes[0]) : undefined;
-      const names = structureNames(d.id, d.name) ?? { en: d.name, sv: d.name, de: d.name, es: d.name, la: d.name };
+      const names = structureNames(d.id, d.name) ?? { en: d.name, sv: d.name, de: d.name, es: d.name, la: d.name, zh: d.name };
       const short = d.shortName ? STRUCTURE_SHORT[d.id.replace(/-(right|left)$/, '')] : undefined;
       this.add({
         id: d.id,
@@ -98,7 +98,7 @@ export class Registry {
         ...(d.regional ? { regional: true } : {}),
         shortName: d.shortName,
         shortNames: d.shortName
-          ? { en: d.shortName, sv: short?.sv ?? d.shortName, de: short?.de ?? d.shortName, es: short?.es ?? d.shortName, la: short?.la ?? d.shortName }
+          ? { en: d.shortName, sv: short?.sv ?? d.shortName, de: short?.de ?? d.shortName, es: short?.es ?? d.shortName, la: short?.la ?? d.shortName, zh: names.zh }
           : undefined,
       });
     }
@@ -116,8 +116,8 @@ export class Registry {
       const base = { toothFdi: fdi, stage: 4 as const, provenance: 'modeled' as const };
       const shellInfo = this.meshInfo(tId);
       const tName = toothName(fdi);
-      const tIn = (l: 'sv' | 'de' | 'es' | 'la') => toothNameIn(typeOf(fdi), archOf(fdi), sideOf(fdi), l);
-      const tNames: Names = { en: tName, sv: tIn('sv'), de: tIn('de'), es: tIn('es'), la: tIn('la') };
+      const tIn = (l: 'sv' | 'de' | 'es' | 'la' | 'zh') => toothNameIn(typeOf(fdi), archOf(fdi), sideOf(fdi), l);
+      const tNames: Names = { en: tName, sv: tIn('sv'), de: tIn('de'), es: tIn('es'), la: tIn('la'), zh: tIn('zh') };
 
       // roots and canals (typical configuration derived by the pipeline)
       const roots: RootInfo[] = (mt?.roots ?? []).map((r) => ({
@@ -182,7 +182,7 @@ export class Registry {
 
       const mesh = (layer: string, part: Part, parent: string, c: CategoryId[], aliases: string[], prio: number, shortNames?: Names) => {
         if (!has(layer)) return;
-        this.add({ id: key(layer), name: part.names.en, names: part.names, kind: 'mesh', parent, children: [], categories: cats(c), meshes: [key(layer)], aliases: [...aliases, ...part.extra, ...ctx], labelPriority: prio, shortName: shortNames?.en, shortNames, ...base });
+        this.add({ id: key(layer), name: part.names.en, names: part.names, kind: 'mesh', parent, children: [], categories: cats(c), meshes: [key(layer)], aliases: [...aliases, ...part.extra, ...ctx], labelPriority: prio, shortName: shortNames?.en, shortNames, ...base, provenance: this.meshInfo(key(layer))?.provenance ?? base.provenance, sourceRef: this.meshInfo(key(layer))?.sourceRef });
       };
       const group = (id: string, part: Part, parent: string, c: CategoryId[], aliases: string[], prio: number) =>
         this.add({ id, name: part.names.en, names: part.names, kind: 'group', parent, children: [], categories: cats(c), meshes: [], aliases: [...aliases, ...part.extra, ...ctx], labelPriority: prio, ...base });
@@ -200,7 +200,8 @@ export class Registry {
 
       // canals
       const canalIds = roots.flatMap((r) => r.canals);
-      if (canalIds.length) group(`root-canals-${fdi}`, p(canalIds.length > 1 ? 'root-canals' : 'root-canal', 'root-canals'), `pulp-${fdi}`, ['dental-pulp', 'root-canals'], ['root canal', 'root canals', 'canal system', 'radicular pulp'], 3);
+      if (canalIds.length || has('canal-system')) group(`root-canals-${fdi}`, p(canalIds.length > 1 || has('canal-system') ? 'root-canals' : 'root-canal', 'root-canals'), `pulp-${fdi}`, ['dental-pulp', 'root-canals'], ['root canal', 'root canals', 'canal system', 'radicular pulp'], 3);
+      mesh('canal-system', p('root-canals'), `root-canals-${fdi}`, ['dental-pulp', 'root-canals'], ['root canal', 'root canals', 'scan-derived canal system'], 3);
       const frame = mt.frame;
       for (const r of mt.roots ?? []) {
         const nCanals = r.canals.length;

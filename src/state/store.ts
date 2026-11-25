@@ -15,6 +15,7 @@ import { adultSceneSnapshot, clearSceneTools, quizSceneSnapshot } from './sceneT
 
 export type ClipAxis = 'sagittal' | 'coronal' | 'axial' | 'view';
 export type ModeId = 'explore' | 'learn' | 'quiz' | 'compare';
+export type PracticeKind = 'identify' | 'access';
 /** Camera navigation: fixed turntable around the model centre, or free pivot that follows pan/focus. */
 export type OrbitMode = 'fixed' | 'free';
 /** Arch dissection phase: 1 = pulled apart in position, 2 = every structure laid out on a board. */
@@ -86,6 +87,10 @@ export interface AppState {
   toothExplode: number; // 0…1
 
   mode: ModeId;
+  /** Active exercise inside Practice/Quiz mode: tooth identification or access cavity studio. */
+  practiceKind: PracticeKind;
+  /** Active FDI tooth id inside Access Cavity practice mode (28 permanent non-wisdom teeth). */
+  endoToothId: string;
   /** Board slot order while Quiz shuffles positions (null outside Quiz / when off); see `src/modes/quiz.ts`. */
   quizBoardOrder: number[] | null;
   /** The "New" pointer to Quiz mode was closed or the quiz was opened (saved per viewer). */
@@ -140,6 +145,8 @@ export const initialState: AppState = {
   dissectLevel: 0,
   toothExplode: 0,
   mode: 'explore',
+  practiceKind: 'identify',
+  endoToothId: '36',
   quizBoardOrder: null,
   quizNewSeen: false,
   searchOpen: false,
@@ -460,6 +467,12 @@ export const actions = {
   },
   setQuizBoardOrder(quizBoardOrder: number[] | null) {
     setState({ quizBoardOrder });
+  },
+  setPracticeKind(practiceKind: PracticeKind) {
+    setState({ practiceKind });
+  },
+  setEndoToothId(endoToothId: string) {
+    setState({ endoToothId });
   },
   /** Hide the "New" pointer to Quiz mode for good. */
   dismissQuizNew() {

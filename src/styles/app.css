@@ -153,6 +153,12 @@ kbd {
   left: 28px;
   pointer-events: none;
 }
+.ds-replacement-edition { margin: 5px 0; max-width: 230px; font: 12px/1.4 var(--font-body); color: var(--text); }
+.ds-edition-compact { display: none; }
+.ds-source-note { margin: 10px 14px; padding: 10px; border: 1px solid var(--panel-border); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 12px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.ds-source-note p { margin: 0 0 7px; }
+.ds-source-note p:last-child { margin-bottom: 0; }
+.ds-detail.is-collapsed .ds-source-note p:not(:first-child) { display: none; }
 .ds-eyebrow {
   display: flex;
   align-items: center;
@@ -164,6 +170,7 @@ kbd {
 }
 .ds-title {
   margin: 0;
+  width: max-content;
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: 600;
@@ -3007,6 +3014,9 @@ button.ds-layer-name:hover {
    inside a short tray rather than expanding over the face. */
 @media (max-width: 600px), (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
   .ds-identity { top: calc(16px + var(--safe-top)); left: calc(10px + var(--safe-left)); }
+  .ds-edition-full { display: none; }
+  .ds-edition-compact { display: inline; }
+  .ds-app.is-quiz .ds-quiz-prompt { top: calc(100px + var(--safe-top)); }
   .ds-title { font-size: 18px; }
   .ds-footer { display: none; }
   .ds-top-actions { top: calc(8px + var(--safe-top)); right: calc(8px + var(--safe-right)); gap: 4px; }
@@ -3235,3 +3245,7 @@ button.ds-layer-name:hover {
 @media (orientation: landscape) and (max-height: 600px) {
   .ds-detail.is-mobile-open, .ds-detail.is-mobile-open.is-expanded { height: auto; max-height: none; }
 }
+/* Embedded text-first reading pages retain the upstream page styling and stay inside the standalone file. */
+.ds-document-dialog{width:min(1100px,96vw);max-width:96vw;height:94dvh;max-height:94dvh;padding:0;overflow:hidden}
+.ds-document-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line)}
+.ds-document-dialog iframe{width:100%;height:calc(100% - 52px);border:0;background:#f7f5f0}

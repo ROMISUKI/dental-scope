@@ -1,0 +1,53 @@
+{
+  "dataset": "ToothFairy3",
+  "case": "F011",
+  "additionalCase": {
+    "case": "F037",
+    "archiveMember": "labelsTr/ToothFairy3F_037.nii.gz",
+    "bytes": 1046961,
+    "crc32": 2283722875,
+    "sha256": "b08c43671f0011bbc9e21fdabdb3347ec7063cb0388b00ea59bbd3e9e67f9f7e",
+    "teeth": [18, 28, 33, 38, 48],
+    "rawCTDownloaded": false
+  },
+  "officialPage": "https://ditto.ing.unimore.it/toothfairy3/",
+  "archive": "ToothFairy3_v01.zip",
+  "selectedMembersOnly": true,
+  "fullArchiveChecksumVerified": false,
+  "acceptedUseConditions": "CC BY-NC-SA 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "archiveMetadataLicense": "CC-BY-SA 4.0",
+  "licenseDiscrepancyPolicy": "Retain the stricter accepted non-commercial boundary; commercial rights not assumed",
+  "spacingMM": [
+    0.3,
+    0.3,
+    0.3
+  ],
+  "shape": [
+    512,
+    512,
+    261
+  ],
+  "files": {
+    "seg.nii.gz": {
+      "bytes": 1022061,
+      "sha256": "f65ac0cb6d0a3c5004b7658167afbc099dc39bba296cabfcd30d06b062612622"
+    },
+    "data.nii.gz": {
+      "bytes": 116457920,
+      "sha256": "6a8894169e8eef97079543d3d80e65d38362b84be352c5229c921a1dc3fc9dc8"
+    }
+  },
+  "labelEncoding": { "tooth": "FDI number", "pulp": "FDI number + 100" },
+  "replacedTeeth": [11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33, 34, 35, 36, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48],
+  "pendingTeeth": [],
+  "methods": "tools/toothfairy3.py, tools/build-toothfairy3.mjs, tools/verify-toothfairy3-geometry.mjs",
+  "verification": "references/toothfairy3-geometry-verification.json",
+  "limitations": [
+    "Tissue boundaries and chamber/canal display partitions are estimated",
+    "0.3 mm labels do not establish apical completeness or all anatomical variants",
+    "All permanent tooth positions were replaced, not a single-patient whole-mouth reconstruction",
+    "Not professionally reviewed for clinical use"
+  ],
+  "authenticationIncluded": false
+}

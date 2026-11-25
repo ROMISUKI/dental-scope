@@ -15,7 +15,9 @@ import { useViewportInsets } from './useViewportInsets';
 import { GuidedTour } from './GuidedTour';
 import { CreditsDialog } from './CreditsDialog';
 import { QuizMode } from './QuizMode';
+import { EndoPracticeMode } from '../endo/EndoPracticeMode';
 import { EXPLORE_MODE, QUIZ_MODE, switchMode } from '../modes/modes';
+import { OfflineDocuments } from './OfflineDocuments';
 
 export function App() {
   const { engine, registry } = useServices();
@@ -27,6 +29,8 @@ export function App() {
   const sheet = useApp((s) => s.mobileSheet);
   const lang = useApp((s) => s.lang);
   const quiz = useApp((s) => s.mode === 'quiz');
+  const practiceKind = useApp((s) => s.practiceKind);
+  const accessPractice = quiz && practiceKind === 'access';
   const m = useT();
 
   useEffect(() => {
@@ -45,7 +49,10 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-  }, [lang]);
+    engine.renderer?.domElement.setAttribute('aria-label', lang === 'zh'
+      ? '牙齿解剖三维视图。拖动旋转，滚轮缩放，单击结构查看详情。'
+      : '3D view of dental anatomy. Drag to orbit, scroll to zoom, click a structure to inspect it.');
+  }, [lang, engine]);
 
   useKeyboard(engine);
 
@@ -54,16 +61,39 @@ export function App() {
   return (
     <div className={`ds-app${selected ? ' has-selection' : ''}${dissect ? ' is-dissecting' : ''}${quiz ? ' is-quiz' : ''}`} data-sheet={sheet}>
       <div className="ds-stage" ref={stage} {...(quiz ? { role: 'img', 'aria-label': m.quizBoardAria } : {})} />
+      {accessPractice && <EndoPracticeMode />}
       <div className="ds-ui">
         <Identity />
         <TopActions />
+        {quiz && (
+          <div className="ds-practice-picker" role="tablist" aria-label={lang === 'zh' ? '选择练习项目' : 'Choose practice exercise'}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={practiceKind === 'identify'}
+              className={practiceKind === 'identify' ? 'is-active' : ''}
+              onClick={() => actions.setPracticeKind('identify')}
+            >
+              {lang === 'zh' ? '牙齿辨识练习' : 'Tooth Identification'}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={practiceKind === 'access'}
+              className={practiceKind === 'access' ? 'is-active' : ''}
+              onClick={() => actions.setPracticeKind('access')}
+            >
+              {lang === 'zh' ? '开髓教学与练习' : 'Access Cavity Studio'}
+            </button>
+          </div>
+        )}
         {!quiz && <LayersPanel />}
         {!quiz && <DetailPanel />}
-        <Dock />
+        {!accessPractice && <Dock />}
         <Footer />
-        <ResetButton />
+        {!accessPractice && <ResetButton />}
         <LoadingCard />
-        {quiz && <QuizMode />}
+        {quiz && practiceKind === 'identify' && <QuizMode />}
         <nav className="ds-mobile-bar ds-panel" aria-label={m.mobileControls}>
           {!quiz && <button type="button" className={sheet === 'layers' ? 'is-active' : ''} onClick={() => actions.setMobileSheet(sheet === 'layers' ? 'none' : 'layers')} aria-pressed={sheet === 'layers'}>
             <IconLayers /> <span>{m.layers}</span>
@@ -91,6 +121,7 @@ export function App() {
       </div>
       {!quiz && <SearchPanel />}
       <AboutDialog />
+      <OfflineDocuments />
       <CreditsDialog />
       <GuidedTour />
     </div>

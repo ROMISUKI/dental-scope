@@ -18,6 +18,11 @@ import type { Lang } from './lang';
 type TypeHints = Record<ToothType, string>;
 
 export const QUIZ_HINTS: Record<Lang, TypeHints> = {
+  zh: {
+    'central-incisor': '前牙，具有宽而平直的切缘。', 'lateral-incisor': '位于中央切牙旁，轮廓较圆的切牙。', canine: '位于牙弓转角，有一个长而尖的牙尖。',
+    'first-premolar': '外侧（颊侧）牙尖明显较大的前磨牙。', 'second-premolar': '两尖大小比第一前磨牙更接近的前磨牙。',
+    'first-molar': '所在牙弓最大的牙齿，牙冠宽大，有两或三个分离明显的牙根。', 'second-molar': '位于第一磨牙后，略小，牙根较靠近的磨牙。', 'third-molar': '牙弓最后一颗牙，形态变异最大。',
+  },
   en: {
     'central-incisor': 'A front tooth with a broad, straight cutting edge.',
     'lateral-incisor': 'The incisor beside the central one, with a more rounded outline.',

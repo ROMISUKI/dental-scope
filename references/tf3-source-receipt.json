@@ -1,0 +1,21 @@
+{
+  "source": "ToothFairy3 F011",
+  "officialPage": "https://ditto.ing.unimore.it/toothfairy3/",
+  "archive": "ToothFairy3_v01.zip",
+  "downloadScope": "Selected F011 members only; not the full archive",
+  "wholeArchiveVerified": false,
+  "acceptedLicense": "CC BY-NC-SA 4.0",
+  "archiveMetadataLicense": "CC-BY-SA 4.0",
+  "files": [
+    {
+      "name": "seg.nii.gz",
+      "bytes": 1022061,
+      "sha256": "f65ac0cb6d0a3c5004b7658167afbc099dc39bba296cabfcd30d06b062612622"
+    },
+    {
+      "name": "data.nii.gz",
+      "bytes": 116457920,
+      "sha256": "6a8894169e8eef97079543d3d80e65d38362b84be352c5229c921a1dc3fc9dc8"
+    }
+  ]
+}

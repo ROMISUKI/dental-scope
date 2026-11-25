@@ -7,6 +7,8 @@ import { interfaceText } from '../i18n/interface';
 import { nameOf } from '../i18n';
 import { useServices } from './context';
 import { navigate } from '../app/router';
+import { offlineBundle } from '../app/offline';
+import { replacementLabel, toothSourceNotes } from '../content/toothfairy3';
 
 /** Loading stages, in order (their names are in the messages, `stage`). */
 const STAGES = ['core', 'context', 'neurovascular'];
@@ -78,6 +80,7 @@ function withEm(text: string, word: string) {
 
 /** The static about page for the active language (English at about/, translations at about/sv/ and about/de/). */
 export function aboutPageHref(lang: string): string {
+  if (offlineBundle()) return `#/docs/about/${lang === 'en' ? '' : `${lang}/`}`;
   return `${import.meta.env.BASE_URL}about/${lang === 'en' ? '' : `${lang}/`}`;
 }
 
@@ -101,6 +104,8 @@ export function Footer() {
 }
 
 export function AboutDialog() {
+  const { registry } = useServices();
+  const replacement = registry.manifest.replacement;
   const open = useApp((s) => s.aboutOpen || s.controlsOpen);
   const controls = useApp((s) => s.controlsOpen);
   const lang = useApp((s) => s.lang);
@@ -128,6 +133,7 @@ export function AboutDialog() {
         ))}
       </dl> : <>
       <p>{m.aboutIntro}</p>
+      {replacement && <section className="ds-source-note" data-testid="replacement-about"><h3>{replacementLabel(registry.manifest, lang)}</h3>{toothSourceNotes(registry.manifest, lang).map(note => <p key={note}>{note}</p>)}</section>}
       <p>
         <a href={aboutPageHref(lang)}>{m.aboutGuide}</a>
         {' · '}
@@ -138,13 +144,13 @@ export function AboutDialog() {
       <h3>{m.madeTitle}</h3>
       <ul>
         <li>
-          <strong>{m.provSource}</strong> — {withEm(m.provSourceBody, 'BodyParts3D')}
+          <strong>{m.provSource}</strong> — {withEm(replacement ? lang === 'zh' ? '未替换牙体、颌骨、颅骨和肌肉仍来自 BodyParts3D 3.0，© DBCLS，CC BY-SA 2.1 JP。替换牙体和牙髓来源见上方 ToothFairy3 说明。' : 'Unreplaced teeth, jaws, skull and muscles remain from BodyParts3D 3.0, © DBCLS, CC BY-SA 2.1 JP. See the ToothFairy3 notice above for replacement teeth and pulp.' : m.provSourceBody, 'BodyParts3D')}
         </li>
         <li>
           <strong>{m.provDerived}</strong> — {m.provDerivedBody}
         </li>
         <li>
-          <strong>{m.provModeled}</strong> — {m.provModeledBody}
+          <strong>{m.provModeled}</strong> — {replacement ? lang === 'zh' ? '替换牙的独立硬组织边界、牙周膜与髓室/根管显示分区为估计；牙体包络与整段牙髓来自配对分割。未替换牙的内部组织和根管仍为原站近似建模。' : 'Replacement hard-tissue boundaries, PDL and chamber/canal display partitions are estimated; the tooth envelope and complete labelled pulp come from paired segmentations. Unreplaced internal tissues and canals remain original approximations.' : m.provModeledBody}
         </li>
         <li>
           <strong>{m.provAtlas}</strong> — {withEm(m.provAtlasBody, 'Z-Anatomy')}
@@ -155,14 +161,14 @@ export function AboutDialog() {
       </ul>
       {REPO_URL && (
         <p>
-          <a href={`${REPO_URL}/blob/main/docs/sources.md`} target="_blank" rel="noopener noreferrer" aria-label={m.sourcesAria}>
+          <a href={offlineBundle() ? '#/docs/sources/' : `${REPO_URL}/blob/main/docs/sources.md`} target={offlineBundle() ? undefined : '_blank'} rel="noopener noreferrer" aria-label={offlineBundle() ? m.sources : m.sourcesAria}>
             {m.sources}
           </a>
           .
         </p>
       )}
       <p className="ds-about-foot">
-        {m.licences}
+        {offlineBundle() ? <a href="#/docs/licenses/">{replacement ? lang === 'zh' ? '代码 MIT · ToothFairy3 派生模型 CC BY-NC-SA 4.0 · 其余许可' : 'Code MIT · ToothFairy3 derivatives CC BY-NC-SA 4.0 · Other licences' : m.licences}</a> : m.licences}
         {REPO_URL && (
           <>
             {' · '}

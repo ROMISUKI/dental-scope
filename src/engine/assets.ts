@@ -3,13 +3,16 @@
  * GLB files contain one node per mesh key; geometry is already in app space.
  */
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Manifest } from '../anatomy/types';
+import { decodeModel, offlineBundle } from '../app/offline';
 
 const BASE = `${import.meta.env.BASE_URL}models/`;
 
 export async function loadManifest(): Promise<Manifest> {
+  const offline = offlineBundle();
+  if (offline) return offline.manifest;
   const res = await fetch(`${BASE}manifest.json`);
   if (!res.ok) throw new Error(`Could not load anatomy manifest (${res.status})`);
   return (await res.json()) as Manifest;
@@ -55,9 +58,7 @@ export class AssetLoader {
     const existing = this.inflight.get(file);
     if (existing) return existing;
     const p = new Promise<Map<string, THREE.BufferGeometry>>((resolve, reject) => {
-      this.loader.load(
-        BASE + file,
-        (gltf) => {
+      const loaded = (gltf: GLTF) => {
           const out = new Map<string, THREE.BufferGeometry>();
           gltf.scene.updateMatrixWorld(true);
           gltf.scene.traverse((o) => {
@@ -75,14 +76,24 @@ export class AssetLoader {
           });
           onProgress?.(1);
           resolve(out);
-        },
-        (ev) => {
+        };
+      const failed = (err: unknown) => {
+        this.inflight.delete(file);
+        reject(err instanceof Error ? err : new Error(String(err)));
+      };
+      const offline = offlineBundle();
+      if (offline) {
+        try {
+          if (!offline.models[file]) throw new Error(`Embedded anatomy is missing: ${file}`);
+          onProgress?.(0.1);
+          this.loader.parse(decodeModel(offline.models[file]), '', loaded, failed);
+        } catch (err) { failed(err); }
+        return;
+      }
+      this.loader.load(BASE + file, loaded, (ev) => {
           if (ev.total) onProgress?.(Math.min(0.99, ev.loaded / ev.total));
         },
-        (err) => {
-          this.inflight.delete(file);
-          reject(err instanceof Error ? err : new Error(String(err)));
-        },
+        failed,
       );
     });
     this.inflight.set(file, p);

@@ -19,6 +19,8 @@ import { HyoidConnections } from './HyoidConnections';
 import { developmentNotation, developmentStatus } from '../anatomy/development';
 import { DEVELOPMENT_TEXT } from '../i18n/development';
 import { interfaceText } from '../i18n/interface';
+import { toothSourceNotes } from '../content/toothfairy3';
+import { EXPLORE_MODE, QUIZ_MODE, switchMode } from '../modes/modes';
 
 export function DetailPanel() {
   const { registry, engine } = useServices();
@@ -87,7 +89,9 @@ export function DetailPanel() {
         )}
       </div>
 
+      {fdi !== undefined && registry.manifest.replacement && <div className="ds-source-note" data-testid="tooth-source-note">{toothSourceNotes(registry.manifest, lang, fdi)[0]}</div>}
       <div className="ds-detail-body">
+        {fdi !== undefined && toothSourceNotes(registry.manifest, lang, fdi).slice(1).map(note => <p className="ds-evidence" key={note}>{note}</p>)}
         {content.summary ? <p className="ds-detail-summary" data-tour="tooth-details">{content.summary}</p> : <p className="ds-detail-summary is-muted">{m.noDescription}</p>}
         {s.provenance === 'schematic' && <p className="ds-evidence">{FEEDBACK_TEXT[lang].schematicAnatomy}</p>}
         {s.id.startsWith('development-') && <p className="ds-development-draft">{DEVELOPMENT_TEXT[lang].draft}{s.development && developmentStage ? ` · ${DEVELOPMENT_TEXT[lang].status[developmentStatus(s.development, developmentStage)]}` : ''}</p>}
@@ -163,9 +167,24 @@ export function DetailPanel() {
             <IconArrowLeft /> {m.backToMouth}
           </button>
         ) : s.tooth ? (
-          <button type="button" className="ds-primary" data-tour="explore-inside" onClick={() => void enterDissect(s.tooth!.fdi)}>
-            <IconTooth /> {m.exploreInside}
-          </button>
+          <>
+            <button type="button" className="ds-primary" data-tour="explore-inside" onClick={() => void enterDissect(s.tooth!.fdi)}>
+              <IconTooth /> {m.exploreInside}
+            </button>
+            {s.tooth.fdi % 10 !== 8 && (
+              <button
+                type="button"
+                className="ds-secondary"
+                onClick={() => {
+                  actions.setEndoToothId(String(s.tooth!.fdi));
+                  actions.setPracticeKind('access');
+                  switchMode(EXPLORE_MODE, QUIZ_MODE, { registry, engine });
+                }}
+              >
+                {lang === 'zh' ? '进入该牙开髓练习' : 'Open Access Cavity Practice'}
+              </button>
+            )}
+          </>
         ) : (
           <button type="button" className="ds-primary" onClick={() => (isolated ? actions.isolate(null) : isolate(s.id))}>
             <IconIsolate /> {isolated ? m.showSurrounding : m.isolateStructure}

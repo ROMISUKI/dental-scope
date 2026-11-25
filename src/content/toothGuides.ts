@@ -7,6 +7,7 @@
  */
 import type { Arch, ToothType } from '../anatomy/types.ts';
 import { LANGS, type Lang } from '../i18n/lang.ts';
+import { chineseToothGuide, ZH_GUIDE_LABELS } from './zh/toothGuides.ts';
 
 type Translation = [string, string, string, string, string]; // en, sv, de, es, la
 type Source = { title: string; url: string };
@@ -25,6 +26,7 @@ export const GUIDE_LABELS: Record<Lang, {
   nerves: string; pulp: string; facial: string; palatal: string; lingual: string; numbing: string;
   identify: string; type: string; arch: string; side: string;
 }> = {
+  zh: ZH_GUIDE_LABELS,
   en: { nerves: 'Nerve supply', pulp: 'Tooth (pulp)', facial: 'Cheek or lip side gum', palatal: 'Palatal gum', lingual: 'Tongue side gum', numbing: 'Numbing', identify: 'How to identify it', type: 'Which tooth', arch: 'Upper or lower', side: 'Right or left' },
   sv: { nerves: 'Nervförsörjning', pulp: 'Tanden (pulpan)', facial: 'Tandkött mot kind eller läpp', palatal: 'Tandkött mot gommen', lingual: 'Tandkött mot tungan', numbing: 'Bedövning', identify: 'Så känner du igen den', type: 'Vilken tand', arch: 'Över- eller underkäke', side: 'Höger eller vänster' },
   de: { nerves: 'Nervenversorgung', pulp: 'Zahn (Pulpa)', facial: 'Zahnfleisch vestibulär', palatal: 'Zahnfleisch palatinal', lingual: 'Zahnfleisch lingual', numbing: 'Betäubung', identify: 'So erkennen Sie ihn', type: 'Welcher Zahn', arch: 'Ober- oder Unterkiefer', side: 'Rechts oder links' },
@@ -719,6 +721,7 @@ function guideFor(key: string): { guide: Guide; type: ToothType; arch: Arch } | 
 
 /** The two guide sections for a tooth content key, in a language. */
 export function toothGuide(key: string, lang: Lang): ToothGuide | undefined {
+  if (lang === 'zh') return chineseToothGuide(key);
   const found = guideFor(key);
   if (!found) return undefined;
   const { guide: { nerves, identify }, type, arch } = found;

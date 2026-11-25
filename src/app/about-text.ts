@@ -4,6 +4,7 @@
  * Anatomical names come from src/i18n/anatomy.ts and descriptions from src/content/<lang>/.
  */
 import type { Lang } from '../i18n/lang.ts';
+import { zhAbout } from './zh-about.ts';
 
 export interface AboutText {
   htmlLang: string;
@@ -68,7 +69,7 @@ const en: AboutText = {
     ['Three numbering systems', 'FDI (ISO 3950), Universal (ADA) and Palmer, switchable at any time.'],
     ['Nerves, vessels and muscles', 'inferior alveolar, lingual and superior alveolar nerves, the temporomandibular joint and the muscles of mastication.'],
     ['Search', 'any structure or tooth by name or number.'],
-    ['English, Swedish, German, Spanish and Latin', 'switch the language with the flags at the top of the explorer.'],
+    ['Chinese and English', 'switch the language at the top of the explorer.'],
   ],
   teethTitle: 'All 32 permanent teeth',
   teethIntro: 'Each link opens the 3D explorer with that tooth selected.',
@@ -131,7 +132,7 @@ const en: AboutText = {
     },
     {
       q: 'Which languages is it available in?',
-      a: 'English, Swedish, German, Spanish and Latin. The whole explorer, including the anatomical names and descriptions, is translated; choose a language with the flags at the top.',
+      a: 'This offline edition offers Chinese and English, including anatomical names, descriptions, quiz and guided tour. Choose a language at the top.',
     },
     {
       q: 'Can Dental Scope be used for diagnosis?',
@@ -687,4 +688,4 @@ const la: AboutText = {
   otherLanguages: 'Lingua',
 };
 
-export const ABOUT_TEXT: Record<Lang, AboutText> = { en, sv, de, es, la };
+export const ABOUT_TEXT: Record<Lang, AboutText> = { en, sv, de, es, la, zh: zhAbout };

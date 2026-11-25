@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { FIRST_VISIT_TOUR, needsFirstVisitGuide, playTour, rememberGuideVisit, tourDelay } from '../app/tour';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { tourForManifest, needsFirstVisitGuide, playTour, rememberGuideVisit, tourDelay } from '../app/tour';
 import { navigate } from '../app/router';
 import { isCompactLayout } from '../app/viewport';
 import { DEVELOPMENT_SOURCES } from '../content/developmentAnatomy';
@@ -34,7 +34,9 @@ const visible = (element: HTMLElement | null) => {
 
 /** One overlay renders any script; all demonstrated clicks use the existing UI handlers. */
 export function GuidedTour() {
-  const { engine } = useServices();
+  const { engine, registry } = useServices();
+  const tourSteps = useMemo(() => tourForManifest(registry.manifest), [registry]);
+  const exampleFdi = tourSteps.find(step => step.loadTooth)?.loadTooth ?? 36;
   const open = useApp(s => s.guideOpen);
   const collapsed = useApp(s => s.guideCollapsed);
   const runId = useApp(s => s.guideRunId);
@@ -74,8 +76,8 @@ export function GuidedTour() {
       setStatus('loading');
     }
   }
-  const step = FIRST_VISIT_TOUR[index];
-  const caption = text.steps[step.id];
+  const step = tourSteps[index];
+  const caption = text.steps[step.id].map(line => line.replace(/36\b/g, String(exampleFdi)));
 
   useEffect(() => {
     if (!ready || error || autoChecked.current) return;
@@ -117,7 +119,7 @@ export function GuidedTour() {
       while (!getState().ready && !getState().error) await tourDelay(100, signal);
       if (getState().error) throw new Error('Scene loading failed');
       let expandedDetail = false;
-      await playTour(FIRST_VISIT_TOUR, {
+      await playTour(tourSteps, {
         paused: () => pauseRef.current || document.hidden,
         speed: () => speedRef.current,
         showStep: (nextStep, next) => { setIndex(next); setStatus('playing'); if (!nextStep.target) setMark(null); },
@@ -228,7 +230,7 @@ export function GuidedTour() {
       if (focusBefore instanceof HTMLElement && focusBefore.isConnected) focusBefore.focus();
       else document.querySelector<HTMLButtonElement>('[data-tour="replay"]')?.focus();
     };
-  }, [open, runId, engine, seek]);
+  }, [open, runId, engine, seek, tourSteps]);
 
   // Collapsing changes focus and camera clearance without restarting playback.
   useEffect(() => {
@@ -313,20 +315,20 @@ export function GuidedTour() {
             {DEVELOPMENT_SOURCES.map((source, i) => <span key={source.url}>{i > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></span>)}</details>
         </>}
       </div>
-      <div className="ds-tour-progress" aria-hidden="true"><span style={{ width: `${(index + 1) / FIRST_VISIT_TOUR.length * 100}%` }} /></div>
+      <div className="ds-tour-progress" aria-hidden="true"><span style={{ width: `${(index + 1) / tourSteps.length * 100}%` }} /></div>
       <div className="ds-tour-navigation">
         <button type="button" className="ds-secondary" aria-label={text.previous} disabled={index === 0} onClick={() => jump(index - 1)}>←</button>
-        <select aria-label={text.step} value={step.id} onChange={event => jump(FIRST_VISIT_TOUR.findIndex(item => item.id === event.target.value))}>
-          {FIRST_VISIT_TOUR.map((item, next) => <option key={item.id} value={item.id}>{next + 1}. {text.steps[item.id][0]}</option>)}
+        <select aria-label={text.step} value={step.id} onChange={event => jump(tourSteps.findIndex(item => item.id === event.target.value))}>
+          {tourSteps.map((item, next) => <option key={item.id} value={item.id}>{next + 1}. {text.steps[item.id][0].replace(/36\b/g, String(exampleFdi))}</option>)}
         </select>
-        <button type="button" className="ds-secondary" aria-label={text.next} disabled={index === FIRST_VISIT_TOUR.length - 1} onClick={() => jump(index + 1)}>→</button>
+        <button type="button" className="ds-secondary" aria-label={text.next} disabled={index === tourSteps.length - 1} onClick={() => jump(index + 1)}>→</button>
       </div>
       <div className="ds-tour-speed" role="group" aria-label={text.speed}>
         <span>{text.speed}</span>
         {[1, 1.5, 2].map(rate => <button key={rate} type="button" className="ds-secondary" aria-pressed={speed === rate} onClick={() => changeSpeed(rate)}>{rate}×</button>)}
       </div>
       <div className="ds-tour-actions">
-        <span className="ds-tour-count">{index + 1} / {FIRST_VISIT_TOUR.length}</span>
+        <span className="ds-tour-count">{index + 1} / {tourSteps.length}</span>
         <button type="button" className="ds-secondary ds-tour-skip" onClick={close}>{text.skip}</button>
         {status === 'error' ? <button type="button" className="ds-secondary" onClick={() => actions.startGuide()}><IconReplay size={14} />{text.retry}</button> :
           <button type="button" className="ds-secondary" onClick={togglePause}>{paused ? <IconPlay size={14} /> : <IconPause size={14} />}{paused ? text.resume : text.pause}</button>}

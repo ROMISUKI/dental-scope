@@ -22,7 +22,7 @@ import { LabelLayer, type LabelCandidate } from './labels';
 import { HIGHLIGHT, THEME_LIGHTING, highlightColor, themedColor, applyThemeToMaterial, createTissueMaterial, setFibreAxis, setMaterialOpacity, styleKeyFor, type SceneTheme, type TissueMaterial } from './materials';
 import { isSolid, quietLevel, quietOpacity } from './recede';
 import { SectionTool } from './section';
-import { colorToothShell, shadeEnamelCrevices } from './toothShading';
+import { colorToothShell, shadeEnamelCrevices, smoothToothNormals } from './toothShading';
 import { jawDeformation, jawMatrix, rigidJawPart } from './jawMotion';
 import { landmarkHost, passageFor } from '../anatomy/passages';
 import { PRESETS } from '../anatomy/categories';
@@ -341,6 +341,8 @@ export class Engine {
       if (!owner) continue;
       const cats = this.registry.categoriesOfMesh(key);
       const style = styleKeyFor(key, cats);
+      const scanned = this.registry.manifest.teeth[key.split('-').at(-1) ?? '']?.scan;
+      if (scanned && ['shell', 'enamel', 'dentin-coronal', 'dentin-radicular', 'cementum', 'pdl', 'pulp-chamber', 'canal'].includes(style)) smoothToothNormals(geo);
       if (style === 'enamel') shadeEnamelCrevices(geo, this.registry, Number(key.split('-').at(-1)));
       const mat = createTissueMaterial(style);
       const shell = shellFdi(key);

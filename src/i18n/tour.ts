@@ -10,6 +10,29 @@ interface TourText {
 }
 
 export const TOUR_TEXT: Record<Lang, TourText> = {
+  zh: {
+    hide: '隐藏导览', show: '显示导览', speed: '速度', step: '导览步骤', previous: '上一步', next: '下一步', example: '教学示意，个体发育存在差异。',
+    replay: '重播导览', label: '初识 Dental Scope', skip: '跳过导览', close: '关闭导览', pause: '暂停', resume: '继续', explore: '开始探索', loading: '正在准备演示…', error: '演示未能找到某个控件，可重试或直接开始探索。', retry: '重试',
+    steps: {
+      welcome: ['先看全口，再看单牙', '快速演示带标签的颅骨、牙列发育、牙面特征、内部组织和神经。可随时暂停或退出。'],
+      'open-skull': ['先分解解剖结构', '播放会将模型拆开并停在“原位分离”。观察带标签的颅骨、颌骨和牙齿分开，也可自行拖动“分解解剖结构”滑块。'],
+      'opening-teeth': ['查看带标签的牙齿', '“牙齿”预设隐藏周围结构并使牙齿聚拢。先借助标签辨认牙齿，再比较牙列发育。'],
+      primary: ['比较牙列发育', '时间轴可以改变当前显示的教学场景。在此步骤，我们选择并展示上下颌的乳牙列阶段。'], mixed: ['观察替牙变化', '在时间轴选择另一个年龄来比较不同发育阶段。这些都是教学示意，实际发育因人而异。'], adult: ['回到成人图谱', '时间轴上的“成人”选项会退出儿童发育示意，返回可以自由探索的成人全口解剖图谱。'],
+      teeth: ['保留牙齿视图', '“牙齿”预设隐藏周围结构，使所选牙更清楚。本导览始终开启标签。'], search: ['搜索寻找一颗牙', '打开搜索后，可以输入牙齿的名称或牙位编号。这里我们选用一颗代表性的磨牙进行演示。'], query: ['明确指定编号', '输入“fdi 36”，无论当前使用哪套编号系统，都能找到同一颗牙。'],
+      tooth: ['认识 36 号牙', '从搜索结果中选择这颗牙，相机会聚焦到它，同时打开对应牙齿的解剖教学详情面板。'], details: ['阅读解剖说明', '在详情面板中，可以阅读这颗牙的描述、典型牙根和根管数量、本模型形态，以及相关医学来源。'],
+      surfaces: ['显示牙面特征', '“显示牙面特征”会进入牙齿近景，并添加教学浮雕、标记和标签。控件位于详情面板的“牙面解剖”中。'],
+      'surface-feature': ['选择已命名的牙面特征', '选择“中央沟”等特征按钮，可聚焦其标记并打开说明和来源，也可在模型上直接选择。'],
+      'surface-description': ['阅读所选特征', '详情面板此时描述中央沟。每个牙面特征都有独立说明和来源，方便将模型标记与文字对应。'],
+      'surface-angle': ['比较不同牙面视角', '牙面按钮将相机转向牙冠的相应侧面。此处“唇颊面”切换到从外侧观察。'],
+      'surface-top': ['从咬合面观察', '“咬合面”返回牙冠上方视角，探索时可尝试其他按钮，从不同侧面检查特征。'],
+      'surface-hide': ['关闭牙面叠加', '“隐藏牙面特征”移除教学浮雕、标记和特征标签，接下来观察内部组织。'],
+      'surface-tooth': ['返回完整牙齿', '层级中的牙齿链接可从特征详情返回整颗牙，再用“观察内部”打开组织分解控件。'],
+      inside: ['观察牙齿的内部', '单击这个按钮，会打开当前所选牙齿的解剖分解控件，接下来可以逐层观察牙齿的内部组织。'], dentin: ['显露牙齿组织层', '使用解剖层级控件选择一个层级，就能改变当前可见的牙体组织，依次观察牙齿的不同深度。'], canals: ['检查内部的根管', '最后一个解剖层级显露模型中的根管。请将所见的教学构型与详情面板中的解剖资料进行比较。'],
+      layers: ['分离牙齿组织层', '单击播放，会把牙齿的不同组织层分开，便于观察彼此之间的位置关系。也可以自行拖动分离滑块。'], assembled: ['重新显示完整组织', '在演示整颗牙的组织层分离之前，先返回第一个解剖层级，让完整牙齿的组织重新显示出来。'], mouth: ['返回全口的视图', '使用返回箭头离开单颗牙齿的内部视图，回到全口场景，重新观察该牙与周围解剖结构的关系。'],
+      nerves: ['观察牙齿周围的神经', '相机聚焦金色神经路径，骨和血管变为半透明，使牙旁神经更清楚。导览后可选择神经阅读说明，或打开“神经分组”比较一侧。'],
+      ready: ['开始自由探索', '成人场景已重置。拖动旋转，滚轮或捏合缩放，选择解剖结构了解更多。顶部可重播本导览。'],
+    },
+  },
   en: {
     hide: 'Hide guide', show: 'Show guide',
     speed: 'Speed', step: 'Guide step', previous: 'Previous step', next: 'Next step',
@@ -30,7 +53,7 @@ export const TOUR_TEXT: Record<Lang, TourText> = {
       surfaces: ['Show the tooth surface features', 'Show surface features brings the tooth into a close view and adds schematic relief, markers and labels. Find this control under Surface anatomy in the detail panel.'],
       'surface-feature': ['Select a named surface feature', 'Choose a feature button, such as Central groove, to focus its marker and open its description and sources. You can also select the feature on the model.'],
       'surface-description': ['Read about the selected feature', 'The detail panel now describes Central groove. Each surface feature has its own description and sources, so you can connect the marker on the model with the anatomy text.'],
-      'surface-angle': ['Compare the surface views', 'The surface buttons turn the camera toward a chosen side of the crown. Here, Facial surface changes the angle while surface features stay enabled.'],
+      'surface-angle': ['Compare the surface views', 'The surface buttons turn the camera toward a chosen side of the crown. Facial surface turns it toward the outside of the arch.'],
       'surface-top': ['Look from the biting surface', 'Biting surface returns to a view from above the crown. Try the other surface buttons when exploring to inspect the features from different sides.'],
       'surface-hide': ['Turn the surface overlay off', 'Hide surface features removes the teaching relief, markers and feature labels. Now we can move on to the tooth’s internal tissues.'],
       'surface-tooth': ['Return to the whole tooth', 'The tooth link in the hierarchy returns from a feature’s details to the whole tooth. Next, Explore inside opens its tissue dissection controls.'],

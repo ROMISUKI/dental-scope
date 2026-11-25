@@ -2,7 +2,7 @@
  * Flag buttons for the interface language. English is the default; the choice is
  * remembered per browser. Flags are inline SVG (Windows does not draw flag emoji).
  */
-import { LANGS, LANG_NATIVE, MESSAGES, useLang, useT, type Lang } from '../i18n';
+import { UI_LANGS, LANG_NATIVE, MESSAGES, useLang, useT, type Lang } from '../i18n';
 import { actions } from '../state/store';
 import spainFlag from './flags/es.png';
 
@@ -12,10 +12,10 @@ export function LanguageSwitcher() {
   return (
     <>
       <select className="ds-lang-select" aria-label={m.langLabel} value={lang} onChange={(e) => actions.setLang(e.currentTarget.value as Lang)}>
-        {LANGS.map((l) => <option key={l} value={l}>{LANG_NATIVE[l]}</option>)}
+        {UI_LANGS.map((l) => <option key={l} value={l}>{LANG_NATIVE[l]}</option>)}
       </select>
       <div className="ds-lang" role="radiogroup" aria-label={m.langLabel}>
-        {LANGS.map((l) => (
+        {UI_LANGS.map((l) => (
           <button
             key={l}
             type="button"
@@ -36,6 +36,7 @@ export function LanguageSwitcher() {
 }
 
 function Flag({ lang }: { lang: Lang }) {
+  if (lang === 'zh') return <span aria-hidden="true" style={{ fontSize: 14, fontWeight: 600 }}>中</span>;
   const common = { width: 22, height: 15, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': true, focusable: false } as const;
   if (lang === 'sv')
     return (

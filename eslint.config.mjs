@@ -15,12 +15,12 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'public/**', 'tools/pipeline/.cache/**', 'docs/**', '.vite/**', 'playwright-report/**', 'test-results/**'],
+    ignores: ['dist/**', 'dist-offline/**', 'qa-results/**', 'public/**', 'tools/pipeline/.cache/**', 'docs/**', '.vite/**', 'playwright-report/**', 'test-results/**'],
   },
   js.configs.recommended,
   {
     // Node-side files: build scripts, config and the asset pipeline.
-    files: ['**/*.mjs', 'vite.config.ts'],
+    files: ['**/*.mjs', 'vite*.config.ts'],
     languageOptions: {
       globals: { ...globals.node },
       parserOptions: {
@@ -67,7 +67,7 @@ export default tseslint.config(
   {
     // Playwright capture script: a Node process running browser-context code
     // inside `page.evaluate` (window/document plus the `ds` debug global).
-    files: ['tools/capture_tooth_review.mjs'],
+    files: ['tools/capture_tooth_review.mjs', 'tools/verify-offline.mjs'],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser, ds: 'readonly' },
     },

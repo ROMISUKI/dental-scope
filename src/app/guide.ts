@@ -56,6 +56,7 @@ interface GuideText {
 }
 
 export const GUIDE_TEXT: Record<Lang, GuideText> = {
+  zh: { teethSlug: 'teeth', anatomySlug: 'anatomy', teeth: '牙齿', anatomy: '解剖', open3d: '三维查看 →', numbers: '牙位编号', functionTitle: '功能', clinicalTitle: '临床相关', neighbours: '邻近牙齿', mesial: '近中邻牙', distal: '远中邻牙', otherSide: '对侧同名牙', antagonist: '对颌牙', related: '相关结构', anatomyTitle: '形态与解剖', toothTail: '牙齿三维解剖', structureTail: '三维解剖', draft: '本文为草稿，尚未经口腔专业人员审核。仅供教学参考，不用于诊断或治疗。' },
   en: {
     teethSlug: 'teeth',
     anatomySlug: 'anatomy',
@@ -225,7 +226,9 @@ const BY_ID = new Map(GUIDE_SUBJECTS.map((s) => [s.id, s]));
 /** Path of a subject's guide page in a language, below the site root (ends with '/'). */
 export function guidePath(s: GuideSubject, lang: Lang): string {
   const T = GUIDE_TEXT[lang];
-  const slug = s.fdi !== undefined ? `${s.fdi}-${slugify(s.names[lang], lang)}` : slugify(s.names[lang], lang);
+  // Stable ASCII slugs for Chinese avoid ambiguous translated group names and work in file:// hashes.
+  const nameSlug = slugify(lang === 'zh' ? s.names.en : s.names[lang], lang === 'zh' ? 'en' : lang);
+  const slug = s.fdi !== undefined ? `${s.fdi}-${nameSlug}` : nameSlug;
   return `${langPrefix(lang)}${s.fdi !== undefined ? T.teethSlug : T.anatomySlug}/${slug}/`;
 }
 
@@ -253,6 +256,7 @@ export interface GuidePage extends PageMeta {
 function snippet(name: string, text: string, open3d: string): string {
   let t = text.replace(/\s+/g, ' ').trim();
   if (t.length < 70) t = `${name}: ${t ? `${t} ` : ''}${open3d}.`;
+  if (t.length < 21) t += ` | ${SITE_NAME}`;
   if (t.length <= 158) return t;
   const cut = t.slice(0, 157);
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;

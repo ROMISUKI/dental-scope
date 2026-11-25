@@ -11,6 +11,24 @@ interface DevelopmentText {
 }
 
 export const DEVELOPMENT_TEXT: Record<Lang, DevelopmentText> = {
+  zh: {
+    play: '播放', pause: '暂停', replay: '从头重播', softTissue: '周围组织',
+    skullNote: '三维颅骨由成人图谱网格调整为示意性的儿童比例，乳牙也采用缩放的成人牙模板。颅缝、囟门及鼻旁窦生长并非依据儿童影像重建。',
+    adult: '成人', title: '牙列发育', atlas: '成人解剖', years: '岁', stage: '发育阶段', showUnerupted: '显示颌骨内牙齿', jaw: '牙弓骨透明',
+    note: '教学示意：儿童年龄与萌牙时间存在差异。形态、位置和根长仅为示意，不是实测生长模型，也不能用于评估牙龄。',
+    draft: '草稿 · 待专家审核', excluded: '这些儿童发育阶段不包括智齿。', teeth: '本阶段的牙齿', sources: '医学来源',
+    primaryPrefix: '乳牙：', permanentPrefix: '恒牙：', upperArch: '发育中的上颌牙弓', lowerArch: '发育中的下颌牙弓',
+    stages: {
+      infant: { title: '首批乳牙', summary: '乳切牙开始萌出，其他乳牙仍在颌骨内。仅示意已开始钙化的恒牙牙冠。' },
+      toddler: { title: '乳牙萌出', summary: '乳尖牙和乳磨牙接续萌出，第二乳磨牙萌出后乳牙列完整，继承恒牙继续在颌骨内发育。' },
+      primary: { title: '乳牙列', summary: '乳牙占据上下牙弓，继承恒牙在颌骨内发育，恒磨牙在乳磨牙后方发育。' },
+      'early-mixed': { title: '早期替牙列', summary: '第一恒磨牙和下颌中切牙开始萌出。恒磨牙在乳牙后方萌出，不替换任何乳牙。' },
+      'incisor-transition': { title: '切牙替换', summary: '恒切牙替换乳切牙，乳尖牙和乳磨牙仍与恒切牙、第一恒磨牙共同存在。' },
+      'late-mixed': { title: '尖牙与前磨牙替换', summary: '上下颌尖牙和前磨牙在不同时间萌出。前磨牙替换乳磨牙，其他继承牙仍在颌骨内。' },
+      permanent: { title: '年轻恒牙列', summary: '此示例中乳牙已被替换，第二恒磨牙正在第一磨牙后方萌出，牙根在萌出后仍可继续发育。' },
+    },
+    status: { primary: '乳牙', unerupted: '颌骨内', erupting: '正在萌出', erupted: '已萌出的恒牙', absent: '已脱落的乳牙' },
+  },
   en: {
     play: 'Play', pause: 'Pause', replay: 'Replay from beginning', softTissue: 'Supporting tissues', skullNote: '3D skull derived from adult atlas meshes, with illustrative younger proportions. Primary tooth shapes also use resized adult templates. Sutures, fontanelles and sinus growth are not reconstructed from pediatric imaging.',
     adult: 'Adult',

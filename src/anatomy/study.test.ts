@@ -8,9 +8,11 @@ import { actions, getState, initialState, setState } from '../state/store';
 import { resolveMesh, revealPatch } from '../state/visibility';
 const manifest = JSON.parse(readFileSync('public/models/manifest.json', 'utf8')) as Manifest;
 const registry = new Registry(manifest);
-const features = (fdi: number) => manifest.teeth[String(fdi)].surfaceFeatures!.map(f => f.key);
 
-describe('tooth-specific surface teaching', () => {
+describe('retained schematic atlas surface-teaching regression (not measured scan annotations)', () => {
+  const surfaceManifest = JSON.parse(readFileSync('references/upstream-manifest.json', 'utf8')) as Manifest;
+  const surfaceRegistry = new Registry(surfaceManifest);
+  const features = (fdi: number) => surfaceManifest.teeth[String(fdi)].surfaceFeatures!.map(f => f.key);
   it('distinguishes upper oblique ridges, lower first-molar distal cusps and lower second-molar patterns', () => {
     expect(features(16)).toContain('oblique-ridge');
     expect(features(36)).toContain('distal-cusp');
@@ -29,14 +31,14 @@ describe('tooth-specific surface teaching', () => {
     expect(features(11)).not.toContain('lingual-ridge');
   });
   it('uses fitted, finite landmarks with their own sourced descriptions in every language', () => {
-    for (const [fdi, tooth] of Object.entries(manifest.teeth)) {
+    for (const [fdi, tooth] of Object.entries(surfaceManifest.teeth)) {
       expect(tooth.surfaceFeatures!.length).toBeGreaterThan(4);
       for (const feature of tooth.surfaceFeatures!) {
         expect(feature.anchor.every(Number.isFinite)).toBe(true);
         const id = `surface-${feature.key}-${fdi}`;
-        expect(registry.require(id).parent).toBe(`crown-${fdi}`);
+        expect(surfaceRegistry.require(id).parent).toBe(`crown-${fdi}`);
         for (const lang of LANGS) {
-          const content = resolveContent(registry, id, lang);
+          const content = resolveContent(surfaceRegistry, id, lang);
           expect(content.key).toBe(`surface-${feature.key}`);
           expect(content.summary!.length).toBeGreaterThan(50);
           expect(content.sources.length).toBeGreaterThan(0);

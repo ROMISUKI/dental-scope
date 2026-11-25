@@ -11,7 +11,7 @@ export const en = {
 
   fatalWebgl: 'Dental Scope needs WebGL. Please use a current version of Chrome, Edge, Firefox or Safari.',
   fatalStart: 'Dental Scope could not start. Please reload the page.',
-  loadError: 'The 3D anatomy could not be loaded. Check your connection and reload.',
+  loadError: 'The 3D anatomy could not be loaded. Reopen the complete offline HTML file.',
 
   /* top bar */
   credits: 'Credits',
@@ -48,7 +48,7 @@ export const en = {
   /* about dialog */
   aboutTitle: 'About Dental Scope',
   aboutIntro:
-    'Dental Scope is an open-source, interactive 3D explorer of dental anatomy — from the whole mouth down to the pulp and root canals of a single tooth.',
+    'Dental Scope is an open-source, interactive 3D explorer of dental anatomy — from the whole mouth down to the pulp and root canals of a single tooth. Offline Chinese / English adaptation: 段小段.',
   aboutGuide: 'Guide to every tooth, numbering systems and FAQ',
   eduTitle: 'Educational use only',
   eduBody:
@@ -271,11 +271,11 @@ export const en = {
   modesGroup: 'Mode',
   mode: {
     explore: 'Explore',
-    quiz: 'Quiz',
+    quiz: 'Practice',
     learn: 'Learn',
     compare: 'Compare',
   } as Record<ModeId, string>,
-  quizTitle: 'Tooth quiz',
+  quizTitle: 'Tooth identification',
   quizBoardAria: 'Board with the 32 permanent teeth',
   quizFind: 'Find this tooth on the board:',
   quizPickInstruction: 'Pick your answer on the board, then submit.',
@@ -284,9 +284,9 @@ export const en = {
   quizNext: 'Next tooth',
   quizFinish: 'Finish',
   quizRestart: 'Restart quiz',
-  quizExit: 'Exit quiz mode',
+  quizExit: 'Exit practice',
   quizNewBadge: 'New!',
-  quizNewText: 'Try the tooth quiz',
+  quizNewText: 'Try tooth & access practice',
   quizNewDismiss: 'Dismiss',
   quizHint: 'Hint',
   quizHintOn: 'Hint on',

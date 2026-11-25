@@ -1,5 +1,6 @@
 import type { Lang } from './lang.ts';
 export const SINUS_NOTE: Record<Lang, string> = {
+  zh: '教学建模体积，并非实测腔隙。草稿，待解剖学审核。',
   en: 'Modelled teaching volumes, not measured cavities. Draft pending anatomical review.',
   sv: 'Modellerade undervisningsvolymer, inte uppmätta hålrum. Utkast i väntan på anatomisk granskning.',
   de: 'Modellierte Lehrvolumen, keine vermessenen Hohlräume. Entwurf bis zur anatomischen Prüfung.',
@@ -16,6 +17,7 @@ const en = {
 };
 type Text = { [K in keyof typeof en]: string };
 export const STUDY_TEXT: Record<Lang, Text> = {
+  zh: { features: '牙面解剖', show: '显示牙面特征', hide: '隐藏牙面特征', note: '教学示意浮雕和拟合标志点，牙齿与个体间形态有差异。草稿，待口腔专业审核。', mesial: '近中面', distal: '远中面', occlusal: '咬合面', inner: '内侧面', facial: '唇颊面', vessels: '血管', arteries: '动脉', veins: '静脉', both: '动脉与静脉', allSides: '双侧', right: '右侧', left: '左侧', vesselView: '观察血管走行', vesselHint: '透过半透明的骨和肌肉追踪红色动脉与蓝色静脉，选择侧别或血管可查看其解剖关系。', sinuses: '鼻旁窦', sinusView: '观察全部鼻旁窦', sinusHint: '将指针停在窦或其标签上可查看名称和解剖说明。颜色区分三组，窦的形态与大小因人而异。' },
   en,
   sv: { mesial: 'Mesialyta', distal: 'Distalyta', features: 'Ytanatomi', show: 'Visa ytstrukturer', hide: 'Dölj ytstrukturer', note: 'Schematisk undervisningsrelief och anpassade markörer; mönster varierar mellan tänder och individer. Utkast i väntan på tandläkargranskning.', occlusal: 'Tuggyta', inner: 'Insida', facial: 'Utsida', vessels: 'Blodkärl', arteries: 'Artärer', veins: 'Vener', both: 'Artärer & vener', allSides: 'Båda sidor', right: 'Höger', left: 'Vänster', vesselView: 'Utforska kärlets förlopp', vesselHint: 'Följ röda artärer och blå vener genom genomskinligt ben och muskler. Välj sida eller kärl för att se anatomiska samband.', sinuses: 'Bihålor', sinusView: 'Utforska alla bihålor', sinusHint: 'Håll pekaren över en bihåla eller dess etikett för namn och anatomi. Färger skiljer de tre grupperna åt; form och storlek varierar.' },
   de: { mesial: 'Mesialfläche', distal: 'Distalfläche', features: 'Oberflächenanatomie', show: 'Oberflächenmerkmale zeigen', hide: 'Oberflächenmerkmale ausblenden', note: 'Schematisches Lehrrelief und angepasste Landmarken; Muster variieren zwischen Zähnen und Personen. Entwurf bis zur zahnärztlichen Prüfung.', occlusal: 'Kaufläche', inner: 'Innenseite', facial: 'Außenseite', vessels: 'Gefäße', arteries: 'Arterien', veins: 'Venen', both: 'Arterien & Venen', allSides: 'Beide Seiten', right: 'Rechts', left: 'Links', vesselView: 'Gefäßverlauf untersuchen', vesselHint: 'Rote Arterien und blaue Venen durch transparenten Knochen und Muskeln verfolgen. Eine Seite oder ein Gefäß für seine Beziehungen wählen.', sinuses: 'Nebenhöhlen', sinusView: 'Alle Nebenhöhlen untersuchen', sinusHint: 'Für Name und Anatomie den Zeiger über eine Nebenhöhle oder ihr Etikett halten. Farben unterscheiden die drei Gruppen; Form und Größe variieren.' },

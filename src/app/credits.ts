@@ -14,6 +14,7 @@ interface CreditsText {
 }
 
 export const CREDITS_TEXT: Record<Lang, CreditsText> = {
+  zh: { title: '致谢', description: 'Dental Scope 的作者与贡献者。', creator: '原代码库创建者与维护者', engineers: '工程贡献者', dental: '口腔专业贡献者', dentalIntro: '牙医、口腔医学生及从业者。', thanksTitle: '特别感谢', thanks: '感谢其他参与贡献、选择匿名或不公开姓名的口腔从业者，感谢你们的支持与反馈。离线中英双语适配 / 署名：段小段。' },
   en: {
     title: 'Credits', description: 'Credits and contributors to Dental Scope.',
     creator: 'Repository creator and maintainer', engineers: 'Engineering contributors',

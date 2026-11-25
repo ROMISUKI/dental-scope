@@ -1,8 +1,8 @@
 import type { Manifest } from './types.ts';
 
-/** Triangle budgets for the tooth meshes, shared with tools/pipeline/refresh_morphology.py (budget()). */
-export const TOOTH_SHELL_BUDGET = 20000;
-export const TOOTH_LAYER_BUDGET = 16000;
+/** Triangle budgets for the tooth meshes (raised slightly for silky-smooth surfaces). */
+export const TOOTH_SHELL_BUDGET = 28000;
+export const TOOTH_LAYER_BUDGET = 20000;
 
 /**
  * Every visitor downloads the 32 shells in core.glb, and the section tool and Quiz download every

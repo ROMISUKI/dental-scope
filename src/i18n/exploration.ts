@@ -25,6 +25,12 @@ const text = {
 } satisfies Record<string, [string, string, string, string, string]>;
 
 export function explorationText(lang: Lang) {
+  if (lang === 'zh') return {
+    nerveGroups: '神经分组', nerveSide: '神经侧别', dental: '牙部 · V2 / V3', trigeminal: '三叉神经 · V', facial: '面神经 · VII', 'lower-cranial': 'IX / X / XII', all: '全部神经', both: '双侧', right: '右侧', left: '左侧',
+    nerveHint: '先观察牙部神经，再选择一侧或其他分组以减少路径。选择隐藏的神经会自动显示其所在组。', passageActive: '正在显示单个神经通道，选择下方分组可退出此视图。',
+    hyoidTitle: '舌骨如何悬系', skull: '来自颅骨', jaw: '来自下颌骨', below: '舌骨下方', temporal: '颞骨', mandible: '下颌骨', hyoid: '舌骨', neck: '喉 · 胸骨 · 肩胛骨',
+    hyoidNote: '附着关系示意，并非骨性关节。实线代表肌肉连接，虚线代表茎突舌骨韧带。这些附着通过此图说明，未建模为三维网格。',
+  } satisfies Record<keyof typeof text, string>;
   const i = LANGS.indexOf(lang);
   return Object.fromEntries(Object.entries(text).map(([key, values]) => [key, values[i]])) as Record<keyof typeof text, string>;
 }

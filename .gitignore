@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-offline/
+qa-results/
+work/
 *.bundle
 .DS_Store
 *.log

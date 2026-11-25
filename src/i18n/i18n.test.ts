@@ -51,6 +51,7 @@ describe('anatomical names', () => {
   it('names teeth and their parts', () => {
     expect(registry.get('tooth-36')!.names).toEqual({
       en: 'Mandibular left first molar',
+      zh: '下颌左侧第一磨牙',
       sv: 'Vänster första molar i underkäken',
       de: 'Erster Molar im Unterkiefer links',
       es: 'Primer molar inferior izquierdo',

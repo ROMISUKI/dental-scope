@@ -111,6 +111,7 @@ export interface ManifestMesh {
 }
 
 export interface ManifestTooth {
+  scan?: { dataset: 'ToothFairy3'; case: string; toothLabel: number; pulpLabel: number; spacingMM: number[]; registration: string; uniformScale: number; tissueBoundaries: 'estimated'; canalPartition: string };
   surfaceFeatures?: { key: string; anchor: Vec3; path: Vec3[] | null }[];
   arch: Arch;
   side: Side;
@@ -128,6 +129,7 @@ export interface ManifestTooth {
 }
 
 export interface Manifest {
+  replacement?: { dataset: 'ToothFairy3'; case: string; status: 'partial' | 'complete'; completed: number[]; pending: number[]; license: string; sourceURL: string; noIndividualCanalCountInferred: boolean };
   /** Illustrative joint kinematics in app cm/radians, fitted to the condylar axis. */
   jawMotion?: { pivot: Vec3; translation: Vec3; rotation: number; provenance: 'schematic' };
   units: string;

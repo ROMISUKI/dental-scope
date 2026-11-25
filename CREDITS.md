@@ -1,5 +1,7 @@
 # Credits
 
+This unofficial Chinese/English offline edition is maintained by 段小段 (ROMISUKI), based on [Dental Scope by Yoseph and contributors](https://github.com/Yoosseph/dental-scope/tree/dc5b454bb678971fef8e7f0b343c0c95771f8078). Upstream software is [MIT](https://github.com/Yoosseph/dental-scope/blob/dc5b454bb678971fef8e7f0b343c0c95771f8078/LICENSE); educational text and adapted translations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). All adult tooth positions now use separate ToothFairy3-derived models under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), with dataset citations in the preceding ToothFairy3 notice.
+
 ## Anatomical data
 
 **BodyParts3D** — © The Database Center for Life Science (DBCLS), licensed under
@@ -11,8 +13,7 @@
 - Verbatim STL mirror used by the pipeline: <https://github.com/Kevin-Mattheus-Moerman/BodyParts3D> (Kevin M. Moerman; code MIT, content CC BY-SA 2.1 JP)
 - Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K. *BodyParts3D: 3D structure database for anatomical concepts.* Nucleic Acids Research 37 (2009) D782–D785.
 
-All geometry in `public/models/` is derived from BodyParts3D and is therefore
-distributed under the same licence (share-alike). The nerve and vessel paths in
+The retained BodyParts3D-derived atlas geometry is distributed under the same licence (share-alike); this does not cover the separate ToothFairy3-derived tooth meshes stored alongside it. The nerve and vessel paths in
 `public/models/neurovascular.glb` are also derived from Z-Anatomy, so that file is
 distributed under CC BY-SA 4.0 (CC BY-SA 2.1 allows adaptations to be shared
 under a later version of the same licence). The per-asset list with
@@ -27,7 +28,7 @@ Z-Anatomy is itself built on BodyParts3D.
 - Used for: the centrelines of the trigeminal, maxillary, mandibular, inferior alveolar, incisive, mental, lingual, buccal and infraorbital nerves; the external carotid, maxillary, inferior alveolar, posterior superior alveolar, descending palatine, buccal and facial arteries; and the internal jugular, retromandibular, maxillary and facial veins.
 - Extracted and fitted by `tools/pipeline/extract_z_anatomy.py`; the fitted centrelines are in `tools/pipeline/data/z-anatomy-neurovascular.json` (same licence).
 
-## Modifications made by Dental Scope
+## Historical modifications made by upstream Dental Scope
 
 - Selected the dental and oral subset; renamed meshes to Dental Scope IDs.
 - Transformed to a Y-up, centimetre coordinate frame centred on the dentition.
@@ -52,6 +53,8 @@ Z-Anatomy is itself built on BodyParts3D.
 
 - [three.js](https://threejs.org) — MIT
 - [React](https://react.dev) — MIT
+- [React DOM and Scheduler](https://github.com/facebook/react) — MIT
+- [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) — MIT
 - [Zustand](https://github.com/pmndrs/zustand) — MIT
 - [meshoptimizer](https://github.com/zeux/meshoptimizer) — MIT
 - [glTF Transform](https://gltf-transform.dev) — MIT

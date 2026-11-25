@@ -1,0 +1,2549 @@
+{
+  "status": "passed",
+  "completed": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "pending": [],
+  "sources": [
+    {
+      "dataset": "ToothFairy3",
+      "case": "F011",
+      "files": {
+        "data.nii.gz": {
+          "bytes": 116457920,
+          "sha256": "6a8894169e8eef97079543d3d80e65d38362b84be352c5229c921a1dc3fc9dc8"
+        },
+        "seg.nii.gz": {
+          "bytes": 1022061,
+          "sha256": "f65ac0cb6d0a3c5004b7658167afbc099dc39bba296cabfcd30d06b062612622"
+        }
+      }
+    },
+    {
+      "dataset": "ToothFairy3",
+      "case": "F037",
+      "files": {
+        "F037-seg.nii.gz": {
+          "bytes": 1046961,
+          "sha256": "b08c43671f0011bbc9e21fdabdb3347ec7063cb0388b00ea59bbd3e9e67f9f7e"
+        }
+      }
+    }
+  ],
+  "unrelatedCoreGeometrySHA256": "36dfac7fa9c0bce2508d5ef26ecc077619e015ee093f4975559ff076b146d438",
+  "coreAssetSha256": "611524d9a49a248c3db07ac92dac6a631ce03b84052c3d834d1e17c563010f3d",
+  "receipts": [
+    {
+      "tooth": 11,
+      "assetSha256": "efb611cff45fd7be77ef499d3fdb488e8661b6444d49211cd59bc61bf5e28b22",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 60656,
+          "volumeMM3": 585.200344616255,
+          "voxelVolumeRatio": 0.9733724459463236,
+          "rawMeshVolumeRatio": 0.975544752977737,
+          "rawAreaRatio": 0.9289570038264484,
+          "symmetricVertexDeviationP95MM": 0.16374773901961104,
+          "symmetricVertexDeviationMaxMM": 0.21855576539777705,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 13472,
+          "volumeMM3": 41.84847439740897,
+          "voxelVolumeRatio": 1.0006089809119973,
+          "rawMeshVolumeRatio": 1.0206508114576198,
+          "rawAreaRatio": 0.9610016512227121,
+          "symmetricVertexDeviationP95MM": 0.18903032245320978,
+          "symmetricVertexDeviationMaxMM": 0.21359485488141813,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 11,
+        "pulpLabel": 111,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0243948151370892,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 12,
+      "assetSha256": "682f054daf539d376f9e446fd9ed81e4894483af45ed401835b486acd6587250",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 46896,
+          "volumeMM3": 368.1776220354634,
+          "voxelVolumeRatio": 0.9659422397090824,
+          "rawMeshVolumeRatio": 0.9690139528485576,
+          "rawAreaRatio": 0.9188853057009635,
+          "symmetricVertexDeviationP95MM": 0.16393377380413407,
+          "symmetricVertexDeviationMaxMM": 0.21925634426772037,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 11272,
+          "volumeMM3": 26.584908919624215,
+          "voxelVolumeRatio": 0.9945718574805972,
+          "rawMeshVolumeRatio": 1.0237415991742402,
+          "rawAreaRatio": 0.9439485211292215,
+          "symmetricVertexDeviationP95MM": 0.18041204836095417,
+          "symmetricVertexDeviationMaxMM": 0.21240842306100455,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 12,
+        "pulpLabel": 112,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.4461885195097037,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 13,
+      "assetSha256": "7a680aa9043399e6b710fc85be56975811696f0177187c777fd62199a217a7e5",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 50688,
+          "volumeMM3": 508.1849360194048,
+          "voxelVolumeRatio": 0.9745087528889893,
+          "rawMeshVolumeRatio": 0.9767360015895866,
+          "rawAreaRatio": 0.9265437572398241,
+          "symmetricVertexDeviationP95MM": 0.15979039115400956,
+          "symmetricVertexDeviationMaxMM": 0.21524508286476413,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 11200,
+          "volumeMM3": 37.858048196463805,
+          "voxelVolumeRatio": 0.9986821695534751,
+          "rawMeshVolumeRatio": 1.0174944633167202,
+          "rawAreaRatio": 0.9493292473753546,
+          "symmetricVertexDeviationP95MM": 0.1886671096707833,
+          "symmetricVertexDeviationMaxMM": 0.21314570448615947,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 13,
+        "pulpLabel": 113,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0701552207109548,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 14,
+      "assetSha256": "7d64f97e9b030706f71da54afc35fbdd4dfe925e2cc5ba65bfeb76b489b6efec",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 49580,
+          "volumeMM3": 481.77997286537794,
+          "voxelVolumeRatio": 0.9758121279439325,
+          "rawMeshVolumeRatio": 0.9782261306863158,
+          "rawAreaRatio": 0.929840515495245,
+          "symmetricVertexDeviationP95MM": 0.1593687494352628,
+          "symmetricVertexDeviationMaxMM": 0.2188304767660357,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 10368,
+          "volumeMM3": 30.55698412805853,
+          "voxelVolumeRatio": 0.995373806488239,
+          "rawMeshVolumeRatio": 1.019738715702473,
+          "rawAreaRatio": 0.9584681879555951,
+          "symmetricVertexDeviationP95MM": 0.1924324090386473,
+          "symmetricVertexDeviationMaxMM": 0.21165972777596828,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 14,
+        "pulpLabel": 114,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.7663743078015179,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 15,
+      "assetSha256": "6d33abf47b0efe8d3f634e0fcb54da47f83557daf3485aefc251046e7f2c1cb7",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 44716,
+          "volumeMM3": 434.6888697629366,
+          "voxelVolumeRatio": 0.9785792517491724,
+          "rawMeshVolumeRatio": 0.9809219491873856,
+          "rawAreaRatio": 0.9325825100383628,
+          "symmetricVertexDeviationP95MM": 0.15862468887217623,
+          "symmetricVertexDeviationMaxMM": 0.24765391931350245,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 7248,
+          "volumeMM3": 24.90830027481876,
+          "voxelVolumeRatio": 0.996252192045365,
+          "rawMeshVolumeRatio": 1.0167015069117042,
+          "rawAreaRatio": 0.9599163882438873,
+          "symmetricVertexDeviationP95MM": 0.19325240461363372,
+          "symmetricVertexDeviationMaxMM": 0.21459841555121614,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 15,
+        "pulpLabel": 115,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.074665597213716,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 16,
+      "assetSha256": "1c7447154e5aaf7cb3b8d5ef075f450a5f30bb0a70ba9d23a488545c157d59a0",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 100548,
+          "volumeMM3": 1072.1697211778699,
+          "voxelVolumeRatio": 0.978970612120779,
+          "rawMeshVolumeRatio": 0.980963752732198,
+          "rawAreaRatio": 0.9276490883236322,
+          "symmetricVertexDeviationP95MM": 0.16186531562178502,
+          "symmetricVertexDeviationMaxMM": 0.22617490937200452,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -2
+          },
+          "triangles": 25648,
+          "volumeMM3": 74.52646952953893,
+          "voxelVolumeRatio": 0.9928918284744491,
+          "rawMeshVolumeRatio": 1.0200754949926887,
+          "rawAreaRatio": 0.9524358654410727,
+          "symmetricVertexDeviationP95MM": 0.18634458768418596,
+          "symmetricVertexDeviationMaxMM": 0.21454871925995045,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 5,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 16,
+        "pulpLabel": 116,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9578507260069058,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 17,
+      "assetSha256": "55ffe3dd21c77fb93016f2cfd26b48f2c13e3ffb2da5099f450a8bb2b911164f",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.27,
+          "outer_iterations": 24,
+          "pulp_iterations": 120,
+          "outer_method": "connected-mesh",
+          "outer_mesh_iterations": 120,
+          "root_inner_offset_mm": 0.62,
+          "pdl_outer_offset_mm": 0.36
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 70504,
+          "volumeMM3": 833.399986608386,
+          "voxelVolumeRatio": 0.9999566700494982,
+          "rawMeshVolumeRatio": 1.0014977852756415,
+          "rawAreaRatio": 0.9472295872689774,
+          "symmetricVertexDeviationP95MM": 0.18697937484987853,
+          "symmetricVertexDeviationMaxMM": 0.21256094696802877,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true,
+          "apicalExtentShiftMM": 0.01659585425269494
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 14656,
+          "volumeMM3": 66.27911360294782,
+          "voxelVolumeRatio": 0.9990971480104072,
+          "rawMeshVolumeRatio": 1.0090390090923953,
+          "rawAreaRatio": 0.9519065782663096,
+          "symmetricVertexDeviationP95MM": 0.18701089727443934,
+          "symmetricVertexDeviationMaxMM": 0.2118460169016907,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 17,
+        "pulpLabel": 117,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9380466184636592,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 18,
+      "assetSha256": "9b1e9e7f97937b431f79daaed3b0ba9afc5c5cc2c179e62ad67ebb197f1389f3",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 54148,
+          "volumeMM3": 533.6142367016628,
+          "voxelVolumeRatio": 0.9804776450969037,
+          "rawMeshVolumeRatio": 0.9825370880681238,
+          "rawAreaRatio": 0.9240022103472434,
+          "symmetricVertexDeviationP95MM": 0.16042545303982314,
+          "symmetricVertexDeviationMaxMM": 0.4021607389320316,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 2,
+          "euler": 4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 2,
+            "euler": 4
+          },
+          "triangles": 7568,
+          "volumeMM3": 22.85501214831098,
+          "voxelVolumeRatio": 0.9923585351822081,
+          "rawMeshVolumeRatio": 1.0220638895331373,
+          "rawAreaRatio": 0.9498464888694438,
+          "symmetricVertexDeviationP95MM": 0.1841281617948542,
+          "symmetricVertexDeviationMaxMM": 0.2130496365144999,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F037",
+        "toothLabel": 18,
+        "pulpLabel": 118,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0431605832229536,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 21,
+      "assetSha256": "b315270e82dc21b518cc67cd1e60a89c8b0d20e3e139f92a0db2be25b745e0d3",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 59284,
+          "volumeMM3": 573.2514323262664,
+          "voxelVolumeRatio": 0.9731645963976032,
+          "rawMeshVolumeRatio": 0.9753439986956474,
+          "rawAreaRatio": 0.9245103299346495,
+          "symmetricVertexDeviationP95MM": 0.1647091597027739,
+          "symmetricVertexDeviationMaxMM": 0.21728979723506928,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 12880,
+          "volumeMM3": 38.52835134068525,
+          "voxelVolumeRatio": 0.9999830451802076,
+          "rawMeshVolumeRatio": 1.021853478482225,
+          "rawAreaRatio": 0.9630210159915542,
+          "symmetricVertexDeviationP95MM": 0.1875617620420397,
+          "symmetricVertexDeviationMaxMM": 0.21358128742131915,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 21,
+        "pulpLabel": 121,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9839365258705703,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 22,
+      "assetSha256": "6b335e108d09612b833fec6ad9ad6466dcd3188c82e80e64ce52510e8a8d5759",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 45520,
+          "volumeMM3": 351.3067809472237,
+          "voxelVolumeRatio": 0.9635190096437687,
+          "rawMeshVolumeRatio": 0.9669949832921174,
+          "rawAreaRatio": 0.924875154267358,
+          "symmetricVertexDeviationP95MM": 0.16425119084845197,
+          "symmetricVertexDeviationMaxMM": 0.2214126077498259,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -2
+          },
+          "triangles": 9872,
+          "volumeMM3": 24.141095035975955,
+          "voxelVolumeRatio": 0.9923579626807003,
+          "rawMeshVolumeRatio": 1.0275210010059115,
+          "rawAreaRatio": 0.960030827658316,
+          "symmetricVertexDeviationP95MM": 0.1819664158118601,
+          "symmetricVertexDeviationMaxMM": 0.21268212927478572,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 22,
+        "pulpLabel": 122,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.3547426641140046,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 23,
+      "assetSha256": "20dc0a1612a5f4b336f6c7a7393b275ea3debb8113078efbba9f42b9608b3bf7",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 55584,
+          "volumeMM3": 522.647087330835,
+          "voxelVolumeRatio": 0.9724353071034826,
+          "rawMeshVolumeRatio": 0.9747224396574358,
+          "rawAreaRatio": 0.921360167738051,
+          "symmetricVertexDeviationP95MM": 0.16345005592732603,
+          "symmetricVertexDeviationMaxMM": 0.22414216200983383,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 14184,
+          "volumeMM3": 43.77612627845105,
+          "voxelVolumeRatio": 0.9983607247749168,
+          "rawMeshVolumeRatio": 1.0157697506741974,
+          "rawAreaRatio": 0.9425141206607905,
+          "symmetricVertexDeviationP95MM": 0.18289573123237116,
+          "symmetricVertexDeviationMaxMM": 0.212149429551881,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 23,
+        "pulpLabel": 123,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.117574577631826,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 24,
+      "assetSha256": "5f385ea8a018d64ae7d817cdd0cdbe6ea1a5153cc39240851c6c50efa5db276b",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 54964,
+          "volumeMM3": 533.5423896032921,
+          "voxelVolumeRatio": 0.9754097876939705,
+          "rawMeshVolumeRatio": 0.9778150289336761,
+          "rawAreaRatio": 0.9270657021730945,
+          "symmetricVertexDeviationP95MM": 0.16045622028256254,
+          "symmetricVertexDeviationMaxMM": 0.2242594005685414,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 11896,
+          "volumeMM3": 33.105538867866656,
+          "voxelVolumeRatio": 0.9928185611449752,
+          "rawMeshVolumeRatio": 1.0206063244316261,
+          "rawAreaRatio": 0.9540516935970953,
+          "symmetricVertexDeviationP95MM": 0.18873727169311813,
+          "symmetricVertexDeviationMaxMM": 0.2136374320233674,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 24,
+        "pulpLabel": 124,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.875723421739385,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 25,
+      "assetSha256": "5cd55407aad22fa24886d2329087ec8f84b214a739a0b7b5503e53184b81468c",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 43716,
+          "volumeMM3": 420.89272091355815,
+          "voxelVolumeRatio": 0.9777105766925905,
+          "rawMeshVolumeRatio": 0.9800386602511083,
+          "rawAreaRatio": 0.928858447498808,
+          "symmetricVertexDeviationP95MM": 0.15825028339713798,
+          "symmetricVertexDeviationMaxMM": 0.2843235902743866,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 7008,
+          "volumeMM3": 24.165345543405092,
+          "voxelVolumeRatio": 0.9988980928683717,
+          "rawMeshVolumeRatio": 1.0186998287508993,
+          "rawAreaRatio": 0.9633510852296416,
+          "symmetricVertexDeviationP95MM": 0.19463808685324854,
+          "symmetricVertexDeviationMaxMM": 0.21220382138411173,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 25,
+        "pulpLabel": 125,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0471254120879832,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 26,
+      "assetSha256": "b0ee50967fdf8541b227ba5e904976494cbd7d8fcf294ed6375f6dcf7e9d6e14",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 100568,
+          "volumeMM3": 1090.3369169467844,
+          "voxelVolumeRatio": 0.979120452957921,
+          "rawMeshVolumeRatio": 0.9810570836814944,
+          "rawAreaRatio": 0.9288908784441144,
+          "symmetricVertexDeviationP95MM": 0.16201590734813323,
+          "symmetricVertexDeviationMaxMM": 0.22347566094747293,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -12,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -12
+          },
+          "triangles": 26016,
+          "volumeMM3": 75.08473020601924,
+          "voxelVolumeRatio": 0.9917673331117267,
+          "rawMeshVolumeRatio": 1.0194439268827498,
+          "rawAreaRatio": 0.9491248385740446,
+          "symmetricVertexDeviationP95MM": 0.18350278313287394,
+          "symmetricVertexDeviationMaxMM": 0.21510797458173994,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 26,
+        "pulpLabel": 126,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9101800020857963,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 27,
+      "assetSha256": "8d4570364b9b60e37104d6ac22c1b33c1fca9aa19fea2e5c7d95bf338cae6e1e",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 73028,
+          "volumeMM3": 850.6759680391802,
+          "voxelVolumeRatio": 0.9851018847173563,
+          "rawMeshVolumeRatio": 0.9866662220113714,
+          "rawAreaRatio": 0.9290433586790218,
+          "symmetricVertexDeviationP95MM": 0.16032870226059143,
+          "symmetricVertexDeviationMaxMM": 0.2402721957129505,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -4
+          },
+          "triangles": 15480,
+          "volumeMM3": 68.67054936159052,
+          "voxelVolumeRatio": 0.9985682673213768,
+          "rawMeshVolumeRatio": 1.0093506580375546,
+          "rawAreaRatio": 0.9454360004749658,
+          "symmetricVertexDeviationP95MM": 0.18520633111696216,
+          "symmetricVertexDeviationMaxMM": 0.21360898272131087,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 27,
+        "pulpLabel": 127,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.85420479749868,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 28,
+      "assetSha256": "dfa7e6d94f5357fd90b85618912a65414f1008b1567caffbf8a9613a2b09bc7f",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 64104,
+          "volumeMM3": 607.0208836239068,
+          "voxelVolumeRatio": 0.9741432587607851,
+          "rawMeshVolumeRatio": 0.9766806366007921,
+          "rawAreaRatio": 0.9189102205068342,
+          "symmetricVertexDeviationP95MM": 0.16153388965854104,
+          "symmetricVertexDeviationMaxMM": 0.24964928429428426,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 8128,
+          "volumeMM3": 24.555028928652103,
+          "voxelVolumeRatio": 0.9917616220955928,
+          "rawMeshVolumeRatio": 1.0214183995076889,
+          "rawAreaRatio": 0.952954773553997,
+          "symmetricVertexDeviationP95MM": 0.18223280886795745,
+          "symmetricVertexDeviationMaxMM": 0.2141106922593289,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F037",
+        "toothLabel": 28,
+        "pulpLabel": 128,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9632368521136742,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 31,
+      "assetSha256": "dab100e8c53069d7c5ab5690869a6f6921094a0800db4baae229cee06eb57ff8",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 37924,
+          "volumeMM3": 265.0940906966436,
+          "voxelVolumeRatio": 0.9616355029381792,
+          "rawMeshVolumeRatio": 0.9653228281387088,
+          "rawAreaRatio": 0.9276259377612983,
+          "symmetricVertexDeviationP95MM": 0.16376310193097154,
+          "symmetricVertexDeviationMaxMM": 0.21334643725664998,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 7224,
+          "volumeMM3": 14.792110512997004,
+          "voxelVolumeRatio": 0.9889095299933252,
+          "rawMeshVolumeRatio": 1.0297236362120172,
+          "rawAreaRatio": 0.9662219909923554,
+          "symmetricVertexDeviationP95MM": 0.19598458018598605,
+          "symmetricVertexDeviationMaxMM": 0.21183455832067066,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 31,
+        "pulpLabel": 131,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0337704919519057,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 32,
+      "assetSha256": "09173223beb486b2b1213d14f46d5a05f5b4592cdd4b6a81e8e045af014f4046",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 38220,
+          "volumeMM3": 255.26226062745044,
+          "voxelVolumeRatio": 0.9604954458999633,
+          "rawMeshVolumeRatio": 0.9645950319512986,
+          "rawAreaRatio": 0.9226216659458877,
+          "symmetricVertexDeviationP95MM": 0.1633881923252117,
+          "symmetricVertexDeviationMaxMM": 0.22422262108745175,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 2,
+          "euler": -4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 2,
+            "euler": -4
+          },
+          "triangles": 7888,
+          "volumeMM3": 14.696339459396839,
+          "voxelVolumeRatio": 0.9807365837475337,
+          "rawMeshVolumeRatio": 1.034070394642377,
+          "rawAreaRatio": 0.9494281925042001,
+          "symmetricVertexDeviationP95MM": 0.18718090286415243,
+          "symmetricVertexDeviationMaxMM": 0.2138981382161245,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 32,
+        "pulpLabel": 132,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.05573240425604,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 33,
+      "assetSha256": "5be8dc219985ba9df718b0f08fa3c88aa959f40834aa94b8cca6c3dfcdea5d76",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 54316,
+          "volumeMM3": 454.15744982186425,
+          "voxelVolumeRatio": 0.969489584122279,
+          "rawMeshVolumeRatio": 0.9722939188883327,
+          "rawAreaRatio": 0.9220211067420016,
+          "symmetricVertexDeviationP95MM": 0.1616273536228896,
+          "symmetricVertexDeviationMaxMM": 0.23156295677484634,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 10144,
+          "volumeMM3": 22.390535267853323,
+          "voxelVolumeRatio": 0.9919605085368479,
+          "rawMeshVolumeRatio": 1.0286694047593197,
+          "rawAreaRatio": 0.9375815196719339,
+          "symmetricVertexDeviationP95MM": 0.1823729657638092,
+          "symmetricVertexDeviationMaxMM": 0.21389822387233381,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F037",
+        "toothLabel": 33,
+        "pulpLabel": 133,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.2054052963651487,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 34,
+      "assetSha256": "a89075a9bf0143cfe4f5c3c332a4bb27b2c659485717ac5728b86dd881a8962a",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 48112,
+          "volumeMM3": 417.56820559885,
+          "voxelVolumeRatio": 0.9706575819132545,
+          "rawMeshVolumeRatio": 0.9735344567855518,
+          "rawAreaRatio": 0.9219554298380912,
+          "symmetricVertexDeviationP95MM": 0.16169158798391448,
+          "symmetricVertexDeviationMaxMM": 0.21875045762596515,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 10144,
+          "volumeMM3": 28.41585351301742,
+          "voxelVolumeRatio": 0.9956848567078026,
+          "rawMeshVolumeRatio": 1.019434695280443,
+          "rawAreaRatio": 0.9431014899024559,
+          "symmetricVertexDeviationP95MM": 0.18143340978917738,
+          "symmetricVertexDeviationMaxMM": 0.21202142228296764,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 4,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 34,
+        "pulpLabel": 134,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.155962507319529,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 35,
+      "assetSha256": "8856e0a06f9c6caa137799443e190a586e9be1927909615275173e4d4b18abc6",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 51304,
+          "volumeMM3": 496.79181831927036,
+          "voxelVolumeRatio": 0.9753350003378299,
+          "rawMeshVolumeRatio": 0.9775026225505711,
+          "rawAreaRatio": 0.9203872462676305,
+          "symmetricVertexDeviationP95MM": 0.16134467251960646,
+          "symmetricVertexDeviationMaxMM": 0.21814211109576373,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 9616,
+          "volumeMM3": 32.64587651018302,
+          "voxelVolumeRatio": 0.9984363280573626,
+          "rawMeshVolumeRatio": 1.0147056940575978,
+          "rawAreaRatio": 0.9433809571025004,
+          "symmetricVertexDeviationP95MM": 0.18286512244368155,
+          "symmetricVertexDeviationMaxMM": 0.21370679677044865,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 35,
+        "pulpLabel": 135,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0148578465015485,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 36,
+      "assetSha256": "20a429ca0498b6ca63a4a1190c6601124f53fad9421daf42ccd6be76dd059de5",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 96448,
+          "volumeMM3": 1027.607144438847,
+          "voxelVolumeRatio": 0.9792245177414517,
+          "rawMeshVolumeRatio": 0.9809491562697256,
+          "rawAreaRatio": 0.921057709676737,
+          "symmetricVertexDeviationP95MM": 0.1627514287362992,
+          "symmetricVertexDeviationMaxMM": 0.22202182449848698,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 2,
+          "euler": -4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 2,
+            "euler": -4
+          },
+          "triangles": 24896,
+          "volumeMM3": 67.97237778035088,
+          "voxelVolumeRatio": 0.9923118538579053,
+          "rawMeshVolumeRatio": 1.0174609594951438,
+          "rawAreaRatio": 0.9476098880534015,
+          "symmetricVertexDeviationP95MM": 0.18202100173162772,
+          "symmetricVertexDeviationMaxMM": 0.2149671908240506,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 36,
+        "pulpLabel": 136,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0854823279571988,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 37,
+      "assetSha256": "1a2873507802a15837835ce121a5ae15a449cb2a4225dfa7b95d058ea5d08a1f",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 81384,
+          "volumeMM3": 942.4789037921831,
+          "voxelVolumeRatio": 0.9826208170584222,
+          "rawMeshVolumeRatio": 0.9841942330819677,
+          "rawAreaRatio": 0.9226945050365091,
+          "symmetricVertexDeviationP95MM": 0.16056948126208975,
+          "symmetricVertexDeviationMaxMM": 0.2280573721889667,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -2
+          },
+          "triangles": 18032,
+          "volumeMM3": 79.1694864587934,
+          "voxelVolumeRatio": 0.9983666505385429,
+          "rawMeshVolumeRatio": 1.0091904500539322,
+          "rawAreaRatio": 0.9447908397226535,
+          "symmetricVertexDeviationP95MM": 0.18285374710330216,
+          "symmetricVertexDeviationMaxMM": 0.21378214322651967,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 37,
+        "pulpLabel": 137,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9678133942013141,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 38,
+      "assetSha256": "5b7d6faa5ef6ec8f625f87ff15adf19fa7e4248d64ca19a5495bd37907d32b0a",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120,
+          "root_inner_offset_mm": 0.56
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 73396,
+          "volumeMM3": 712.0539599528835,
+          "voxelVolumeRatio": 0.9753093839982516,
+          "rawMeshVolumeRatio": 0.9776746286465734,
+          "rawAreaRatio": 0.9229070148055402,
+          "symmetricVertexDeviationP95MM": 0.16114179629858136,
+          "symmetricVertexDeviationMaxMM": 0.2698411430892919,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 2,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 2,
+            "euler": 0
+          },
+          "triangles": 9792,
+          "volumeMM3": 29.465840906435574,
+          "voxelVolumeRatio": 0.9867335541435233,
+          "rawMeshVolumeRatio": 1.0154637095795631,
+          "rawAreaRatio": 0.9419832812135933,
+          "symmetricVertexDeviationP95MM": 0.18087837811630336,
+          "symmetricVertexDeviationMaxMM": 0.21274933785630976,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F037",
+        "toothLabel": 38,
+        "pulpLabel": 138,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0540075655549188,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 41,
+      "assetSha256": "4cc96c0c479e435610d53bd652ebd84328289b49aef192fdd2441f5c867f41a9",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 38140,
+          "volumeMM3": 272.9142836307062,
+          "voxelVolumeRatio": 0.9617445505049546,
+          "rawMeshVolumeRatio": 0.9653727353810293,
+          "rawAreaRatio": 0.9353396837480435,
+          "symmetricVertexDeviationP95MM": 0.16352162492073655,
+          "symmetricVertexDeviationMaxMM": 0.21732667894354335,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -4
+          },
+          "triangles": 7928,
+          "volumeMM3": 16.215797244886488,
+          "voxelVolumeRatio": 0.9878042953102444,
+          "rawMeshVolumeRatio": 1.032228607645881,
+          "rawAreaRatio": 0.9697864986512753,
+          "symmetricVertexDeviationP95MM": 0.19701072260306504,
+          "symmetricVertexDeviationMaxMM": 0.21265804571535615,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 41,
+        "pulpLabel": 141,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0702219410731701,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 42,
+      "assetSha256": "f941706ca6f67f6d648493541b41be8652f0a46337373a62a1476a8ddbd05d3e",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 40000,
+          "volumeMM3": 277.3207987460526,
+          "voxelVolumeRatio": 0.9615371156977118,
+          "rawMeshVolumeRatio": 0.965298635610395,
+          "rawAreaRatio": 0.9232062040378535,
+          "symmetricVertexDeviationP95MM": 0.16467536044973835,
+          "symmetricVertexDeviationMaxMM": 0.2106572022507628,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -2
+          },
+          "triangles": 8768,
+          "volumeMM3": 17.211865912411636,
+          "voxelVolumeRatio": 0.9898702473313488,
+          "rawMeshVolumeRatio": 1.0290868731252656,
+          "rawAreaRatio": 0.9632669969927171,
+          "symmetricVertexDeviationP95MM": 0.1943267348106997,
+          "symmetricVertexDeviationMaxMM": 0.21262703153381518,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 42,
+        "pulpLabel": 142,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.060620896377297,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 43,
+      "assetSha256": "e6a954cf68db81607ad52c6f2f8919cfdeb7500312003c6a72b09337d5fa0a2d",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 56280,
+          "volumeMM3": 488.4409023702081,
+          "voxelVolumeRatio": 0.9702548476774029,
+          "rawMeshVolumeRatio": 0.9726458157594068,
+          "rawAreaRatio": 0.9187802911255029,
+          "symmetricVertexDeviationP95MM": 0.16200387129014981,
+          "symmetricVertexDeviationMaxMM": 0.21827019743958734,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 16256,
+          "volumeMM3": 41.524828576455505,
+          "voxelVolumeRatio": 0.9980249387437351,
+          "rawMeshVolumeRatio": 1.0166906578845416,
+          "rawAreaRatio": 0.9471564347801282,
+          "symmetricVertexDeviationP95MM": 0.18416660113092584,
+          "symmetricVertexDeviationMaxMM": 0.21293284633836645,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 5,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 43,
+        "pulpLabel": 143,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.1586848312864064,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 44,
+      "assetSha256": "735d7e74379b4098d4d79b28aaca6e75343fdb9f017ebd76c6eefe2affb3a52f",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.27,
+          "outer_iterations": 24,
+          "pulp_iterations": 120,
+          "outer_method": "connected-mesh",
+          "outer_mesh_iterations": 120,
+          "root_inner_offset_mm": 0.56,
+          "pdl_outer_offset_mm": 0.36
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 48080,
+          "volumeMM3": 421.88308595506106,
+          "voxelVolumeRatio": 0.999955050373504,
+          "rawMeshVolumeRatio": 1.0027518806220497,
+          "rawAreaRatio": 0.9424890297105751,
+          "symmetricVertexDeviationP95MM": 0.18525922474818163,
+          "symmetricVertexDeviationMaxMM": 0.21269926778335374,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true,
+          "apicalExtentShiftMM": 0.004848354882556194
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 10248,
+          "volumeMM3": 26.87991785734197,
+          "voxelVolumeRatio": 0.9965489434992886,
+          "rawMeshVolumeRatio": 1.0192934375384555,
+          "rawAreaRatio": 0.9502113150931107,
+          "symmetricVertexDeviationP95MM": 0.1839151747081558,
+          "symmetricVertexDeviationMaxMM": 0.21302594268846,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 44,
+        "pulpLabel": 144,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.2006082802126394,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 45,
+      "assetSha256": "af579f0d10eab34549c147d02b35738e6ed8dcf701a8311fa8944b73003907a2",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 47368,
+          "volumeMM3": 428.70029200214896,
+          "voxelVolumeRatio": 0.9756536008290793,
+          "rawMeshVolumeRatio": 0.9780048629812325,
+          "rawAreaRatio": 0.9223434283424596,
+          "symmetricVertexDeviationP95MM": 0.16167236559585837,
+          "symmetricVertexDeviationMaxMM": 0.24939863298563897,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 7696,
+          "volumeMM3": 26.37713744054895,
+          "voxelVolumeRatio": 0.9978865167082581,
+          "rawMeshVolumeRatio": 1.016048777802792,
+          "rawAreaRatio": 0.9442612015727364,
+          "symmetricVertexDeviationP95MM": 0.18311742833035843,
+          "symmetricVertexDeviationMaxMM": 0.21406979543368693,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 2,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 45,
+        "pulpLabel": 145,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9695048023935342,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 46,
+      "assetSha256": "bdf6b3b1cab4b505f8227266e0d6f678ae47ca02e915b350bf6052d236b9ef81",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 96844,
+          "volumeMM3": 1017.6386462974855,
+          "voxelVolumeRatio": 0.9786642018125327,
+          "rawMeshVolumeRatio": 0.9803750808951169,
+          "rawAreaRatio": 0.9214941064708502,
+          "symmetricVertexDeviationP95MM": 0.1614655627081768,
+          "symmetricVertexDeviationMaxMM": 0.23376864095758623,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 25000,
+          "volumeMM3": 67.32527175685568,
+          "voxelVolumeRatio": 0.9930419300420154,
+          "rawMeshVolumeRatio": 1.018234204006125,
+          "rawAreaRatio": 0.9469398800059768,
+          "symmetricVertexDeviationP95MM": 0.1820463209967554,
+          "symmetricVertexDeviationMaxMM": 0.21426401946591228,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 5,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 46,
+        "pulpLabel": 146,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.1021309426307866,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 47,
+      "assetSha256": "be58b42d75e84bf605751fe527c7a930f5b9c62d3b6f18634d84f1b6be550849",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.27,
+          "outer_iterations": 24,
+          "pulp_iterations": 120,
+          "outer_method": "gentler-distance-field"
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 79924,
+          "volumeMM3": 944.5903881688008,
+          "voxelVolumeRatio": 0.9888305545766185,
+          "rawMeshVolumeRatio": 0.9904425665737508,
+          "rawAreaRatio": 0.9292803388260159,
+          "symmetricVertexDeviationP95MM": 0.1561803946088464,
+          "symmetricVertexDeviationMaxMM": 0.20609439582331557,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true,
+          "apicalExtentShiftMM": 0.0066673448562113435
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 0,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 0
+          },
+          "triangles": 17976,
+          "volumeMM3": 81.2199811429779,
+          "voxelVolumeRatio": 0.9987208137917764,
+          "rawMeshVolumeRatio": 1.0085710120893507,
+          "rawAreaRatio": 0.9484666263739602,
+          "symmetricVertexDeviationP95MM": 0.18269783170104315,
+          "symmetricVertexDeviationMaxMM": 0.21178613863711807,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F011",
+        "toothLabel": 47,
+        "pulpLabel": 147,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 0.9475498513674273,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    },
+    {
+      "tooth": 48,
+      "assetSha256": "f41ef960feb10a2aaee9e67f9ef8aedba535bc4688164f01bdba03a393c50266",
+      "layers": 7,
+      "closedSolids": true,
+      "topologyPreservedAfterEncoding": true,
+      "fullPulpConnectivityPreserved": true,
+      "smoothing": {
+        "parameters": {
+          "outer_sigma_mm": 0.45,
+          "outer_iterations": 36,
+          "pulp_iterations": 120
+        },
+        "outer": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": 2,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": 2
+          },
+          "triangles": 64904,
+          "volumeMM3": 646.0089535896701,
+          "voxelVolumeRatio": 0.9741563734427025,
+          "rawMeshVolumeRatio": 0.9763643006660574,
+          "rawAreaRatio": 0.9193453604846401,
+          "symmetricVertexDeviationP95MM": 0.16213091684363778,
+          "symmetricVertexDeviationMaxMM": 0.23388627369816664,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "violations": [],
+          "passed": true
+        },
+        "pulp": {
+          "watertight": true,
+          "windingConsistent": true,
+          "components": 1,
+          "euler": -4,
+          "rawTopology": {
+            "watertight": true,
+            "windingConsistent": true,
+            "components": 1,
+            "euler": -4
+          },
+          "triangles": 10960,
+          "volumeMM3": 27.14837414263363,
+          "voxelVolumeRatio": 0.9906356834991971,
+          "rawMeshVolumeRatio": 1.0221910051694523,
+          "rawAreaRatio": 0.9524248220164324,
+          "symmetricVertexDeviationP95MM": 0.1836760964512269,
+          "symmetricVertexDeviationMaxMM": 0.21367296093606367,
+          "deviationMethod": "bidirectional nearest-vertex upper bound, not exact surface Hausdorff",
+          "rawSkeletonEndpoints": 3,
+          "endpointMaxOutsideMM": 0,
+          "violations": [],
+          "passed": true
+        }
+      },
+      "registration": {
+        "dataset": "ToothFairy3",
+        "case": "F037",
+        "toothLabel": 48,
+        "pulpLabel": 148,
+        "spacingMM": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "registration": "uniform-similarity-to-original-atlas",
+        "uniformScale": 1.0135901511101848,
+        "tissueBoundaries": "estimated",
+        "canalPartition": "estimated-plane-no-individual-canal-count",
+        "displayPartitionOverlapMM": 0.02
+      }
+    }
+  ],
+  "limits": [
+    "Geometric and functional validation is not professional anatomical review",
+    "Estimated tissue boundaries and atlas registration; native 0.3 mm source resolution"
+  ]
+}

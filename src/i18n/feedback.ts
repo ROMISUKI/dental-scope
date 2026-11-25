@@ -76,4 +76,13 @@ const la: Text = {
   reducedMotion: 'Motibus reductis, reproductio prohibetur. Moderamine aperturae motum inspice.',
   schematicAnatomy: 'Anatomia schematica', atlasAnatomy: 'Anatomia ex atlante', foramenNote: 'Signum transitum indicat, non foramen mensuratum in exemplari ossis.',
 };
-export const FEEDBACK_TEXT: Record<Lang, Text> = { en, sv, de, es, la };
+export const FEEDBACK_TEXT: Record<Lang, Text> = { en, sv, de, es, la, zh: {
+  nervesMuscles: '神经与肌肉', transparencyHint: '使用图层旁的半透明按钮，或选择结构后使用“半透明”（G），即可观察后方神经。',
+  pathView: '显示神经通道', passages: '神经通道', location: '位置', canalFrequency: '研究中的根管数量', canals: '根管数', frequency: '观察频率', sample: '检查牙数', source: '来源',
+  toulouse: '法国图卢兹一家影像诊所的成年受检者，合并左右侧牙齿。', jordan: '约旦北部拔除的第三磨牙。', cbct: 'CBCT，200 µm 体素', clearing: '根管染色和牙齿透明法',
+  observed: 'CBCT 观察到的根管数，小根管可能漏检。', maximum: '沿牙体任意部位可见的最大根管数。',
+  evidenceNote: '这是样本频率，不是通用概率，受人群、取样和方法影响。牙根数与根管构型是不同的测量指标。', modeledNote: '三维模型仅显示一种构型，不随这些百分比变化。',
+  jawMotion: '下颌运动', jawOpening: '张口程度', jawClosed: '闭口', jawOpen: '张口', playJaw: '播放开闭口', pauseJaw: '暂停下颌运动', resetJaw: '闭口', rightJoint: '右侧关节', leftJoint: '左侧关节',
+  schematicMotion: '张口示意：髁突转动，并与关节盘一起向前下方滑动。肌肉形变用于说明附着关系，并非实测运动。', reducedMotion: '减少动态效果设置下禁用播放，可用张口滑块查看运动。',
+  schematicAnatomy: '示意解剖', atlasAnatomy: '图谱解剖', foramenNote: '标记仅定位通道，不代表骨网格上的实测开口。',
+} };

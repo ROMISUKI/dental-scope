@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToothFairy3 平滑对比 · 技术预览</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:#282723;font:16px/1.5 system-ui,sans-serif}header{padding:18px 24px;border-bottom:1px solid #d9d5cc}h1{font-size:22px;margin:0 0 8px}p{margin:4px 0;color:#625f56}select{font:inherit;padding:6px;margin:4px 12px 0 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d9d5cc}.column{background:#f7f5f0;min-width:0}h2{font-size:17px;margin:12px 18px}.viewport{height:325px;position:relative}canvas{display:block;width:100%;height:100%}.label{position:absolute;left:16px;top:6px;color:#706a5f;font-size:13px}.metrics{font-size:14px;padding:12px 18px;min-height:115px}footer{padding:12px 24px;color:#625f56;font-size:13px}#status{font-weight:600} @media(max-width:800px){.grid{grid-template-columns:1fr}.viewport{height:360px}}
+  </style>
+  <script type="importmap">{"imports":{"three":"/qa-results/toothfairy3/vendor/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <header>
+    <h1>ToothFairy3 · 牙体 / 牙髓平滑对比</h1>
+    <p>F011，原始标签 0.3 mm。技术预览，不是已完成的 32 牙替换版；牙髓模型保留整段配对分割，未补画管腔。</p>
+    <label>样本 <select id="tooth"><option value="11">11 · 中切牙</option><option value="14">14 · 第一前磨牙</option><option value="16">16 · 第一磨牙</option></select></label>
+    <label>视角 <select id="view"><option value="oblique">斜侧</option><option value="buccal">颊 / 唇侧</option><option value="mesial">近中侧</option><option value="occlusal">冠方</option></select></label>
+    <span id="status" role="status">正在载入真实几何…</span>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer>仅供教学和处理质量检查。平滑不能恢复 CBCT 未分辨的根管、侧支或根尖孔。来源：ToothFairy3 / Ditto；遵守 CC BY-NC-SA 4.0 非商业边界。处理 / 署名：段小段。</footer>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from '/qa-results/toothfairy3/vendor/three/examples/jsm/loaders/GLTFLoader.js';
+    const presets=[['raw','原始标签表面'],['gentle','较轻平滑'],['smoother','加强平滑 · 细管保护']];
+    const loader=new GLTFLoader(), views=[];
+    let models=[],report;
+    for(const [preset,title] of presets){
+      const column=document.createElement('section');column.className='column';column.dataset.preset=preset;
+      column.innerHTML=`<h2>${title}</h2><div class="viewport" data-tissue="outer"><span class="label">牙体包络</span></div><div class="viewport" data-tissue="pulp"><span class="label">同牙配对牙髓 / 根管</span></div><div class="metrics"></div>`;
+      document.querySelector('#grid').append(column);
+      for(const tissue of ['outer','pulp']){
+        const element=column.querySelector(`[data-tissue="${tissue}"]`),scene=new THREE.Scene();scene.background=new THREE.Color('#f0eee8');
+        scene.add(new THREE.HemisphereLight(0xffffff,0x817968,2.6));
+        const light=new THREE.DirectionalLight(0xffffff,3.2);light.position.set(-15,25,35);scene.add(light);
+        const fill=new THREE.DirectionalLight(0xffffff,1.2);fill.position.set(25,0,-18);scene.add(fill);
+        const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=THREE.ACESFilmicToneMapping;
+        element.append(renderer.domElement);
+        views.push({preset,tissue,element,scene,renderer,camera:new THREE.OrthographicCamera(-15,15,15,-15,.1,200)});
+      }
+    }
+    function render(){
+      const angle=document.querySelector('#view').value;
+      const direction={oblique:[1,.18,1.2],buccal:[1,0,0],mesial:[0,0,1],occlusal:[0,1,.01]}[angle];
+      for(const v of views){
+        if(!v.mesh)continue;
+        const width=v.element.clientWidth,height=v.element.clientHeight,aspect=width/height;
+        const box=new THREE.Box3().setFromObject(v.mesh),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+        const span=Math.max(size.y,size.x,size.z)*.62;
+        v.camera.left=-span*aspect;v.camera.right=span*aspect;v.camera.top=span;v.camera.bottom=-span;
+        v.camera.position.copy(center).add(new THREE.Vector3(...direction).normalize().multiplyScalar(65));v.camera.up.set(0,1,0);v.camera.lookAt(center);v.camera.updateProjectionMatrix();
+        v.renderer.setSize(width,height,false);v.renderer.render(v.scene,v.camera);
+      }
+      document.body.dataset.renderStats=JSON.stringify({tooth:Number(document.querySelector('#tooth').value),view:angle,views:views.map(v=>({preset:v.preset,tissue:v.tissue,triangles:v.renderer.info.render.triangles,calls:v.renderer.info.render.calls}))});
+    }
+    async function load(){
+      document.querySelector('#status').textContent='正在载入真实几何…';
+      const tid=document.querySelector('#tooth').value;
+      for(const v of views){if(v.mesh){v.scene.remove(v.mesh);v.mesh.material.dispose();v.mesh=null;}}
+      for(const model of models)model.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>x.dispose());}});
+      models=await Promise.all(presets.map(([preset])=>loader.loadAsync(`/qa-results/toothfairy3/smoothing/${tid}-${preset}.glb`)));
+      const response=await fetch(`/qa-results/toothfairy3/smoothing/${tid}-metrics.json`);if(!response.ok)throw new Error(`Metrics HTTP ${response.status}`);report=await response.json();
+      for(const v of views){
+        const model=models[presets.findIndex(([preset])=>preset===v.preset)];let geometry;
+        model.scene.traverse(o=>{if(o.isMesh&&o.name===`${v.tissue}-${tid}`)geometry=o.geometry;});
+        if(!geometry)throw new Error(`Missing ${v.tissue}-${tid}`);geometry.computeVertexNormals();
+        v.mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:v.tissue==='pulp'?0xb94638:0xe5cda7,roughness:.48,metalness:0}));v.scene.add(v.mesh);
+      }
+      for(const [preset] of presets){
+        const element=document.querySelector(`[data-preset="${preset}"] .metrics`);
+        if(preset==='raw'){element.textContent='原始分割直接提面；无标签增补或删减。';continue;}
+        const data=report.variants[preset];
+        element.textContent=`牙体：P95 偏移 ${data.outer.symmetricVertexDeviationP95MM.toFixed(3)} mm，体积 ${(data.outer.voxelVolumeRatio*100).toFixed(1)}%。牙髓：P95 ${data.pulp.symmetricVertexDeviationP95MM.toFixed(3)} mm，体积 ${(data.pulp.voxelVolumeRatio*100).toFixed(1)}%。检查：${data.outer.passed&&data.pulp.passed?'通过':'未通过，请查报告'}。`;
+      }
+      render();document.querySelector('#status').textContent='真实 WebGL 已绘制';document.body.dataset.ready=tid;
+    }
+    document.querySelector('#tooth').addEventListener('change',()=>load().catch(error=>{document.querySelector('#status').textContent=error.message;console.error(error);}));
+    document.querySelector('#view').addEventListener('change',render);window.addEventListener('resize',render);
+    await load();
+  </script>
+</body>
+</html>

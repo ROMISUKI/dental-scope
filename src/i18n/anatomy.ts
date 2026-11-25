@@ -15,16 +15,18 @@ import type { Arch, Side, ToothType } from '../anatomy/types.ts';
 import type { Lang } from './lang.ts';
 import { PARANASAL_NAMES } from '../anatomy/paranasal.ts';
 import { FEEDBACK_NAMES } from './feedbackNames.ts';
+import { ZH_TYPES, ZH_PARTS, ZH_ROOTS, ZH_STRUCTURES } from './zh-anatomy.ts';
 
 export type Names = Record<Lang, string>;
 /** A name in every language but English (English comes from the structure definition). */
-type Tr = Record<Exclude<Lang, 'en'>, string>;
+type Tr = Record<Exclude<Lang, 'en' | 'zh'>, string>;
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ------------------------------------------------------------------ teeth */
 
 export const TYPE_NAMES: Record<Lang, Record<ToothType, string>> = {
+  zh: ZH_TYPES,
   en: {
     'central-incisor': 'central incisor',
     'lateral-incisor': 'lateral incisor',
@@ -79,6 +81,7 @@ export const TYPE_NAMES: Record<Lang, Record<ToothType, string>> = {
 
 /** Plural headings for the tooth types ("Central incisors"). */
 export const TYPE_PLURALS: Record<Lang, Record<ToothType, string>> = {
+  zh: ZH_TYPES,
   en: {
     'central-incisor': 'Central incisors',
     'lateral-incisor': 'Lateral incisors',
@@ -145,6 +148,7 @@ const ES_SIDE: Record<Side, string> = { right: 'derecho', left: 'izquierdo' };
 /** Tooth type in one arch, no side ("Maxillary first molar"). */
 export function archTypeName(type: ToothType, arch: Arch, lang: Lang): string {
   const t = TYPE_NAMES[lang][type];
+  if (lang === 'zh') return `${arch === 'maxillary' ? '上颌' : '下颌'}${t}`;
   if (lang === 'sv') return cap(`${t} i ${arch === 'maxillary' ? 'överkäken' : 'underkäken'}`);
   if (lang === 'de') return `${t} im ${arch === 'maxillary' ? 'Oberkiefer' : 'Unterkiefer'}`;
   if (lang === 'es') return cap(`${t} ${ES_ARCH[arch]}`);
@@ -155,6 +159,7 @@ export function archTypeName(type: ToothType, arch: Arch, lang: Lang): string {
 /** Full tooth name ("Mandibular left first molar"). */
 export function toothNameIn(type: ToothType, arch: Arch, side: Side, lang: Lang): string {
   const t = TYPE_NAMES[lang][type];
+  if (lang === 'zh') return `${arch === 'maxillary' ? '上颌' : '下颌'}${side === 'right' ? '右侧' : '左侧'}${t}`;
   if (lang === 'sv') return `${side === 'right' ? 'Höger' : 'Vänster'} ${t} i ${arch === 'maxillary' ? 'överkäken' : 'underkäken'}`;
   if (lang === 'de') return `${t} im ${arch === 'maxillary' ? 'Oberkiefer' : 'Unterkiefer'} ${side === 'right' ? 'rechts' : 'links'}`;
   if (lang === 'es') return cap(`${t} ${ES_ARCH[arch]} ${ES_SIDE[side]}`);
@@ -170,6 +175,7 @@ export function toothSearchAliases(type: ToothType, arch: Arch, fdi: number): st
   const es = TYPE_NAMES.es[type];
   const la = TYPE_NAMES.la[type];
   const out = [
+    ZH_TYPES[type], `${up ? '上颌' : '下颌'}${ZH_TYPES[type]}`, `牙齿${fdi}`, `${fdi}号牙`, ...(type === 'third-molar' ? ['智齿'] : []),
     `${sv} i ${up ? 'överkäken' : 'underkäken'}`,
     `${up ? 'övre' : 'nedre'} ${sv}`,
     sv,
@@ -221,6 +227,7 @@ export type PartKey =
   | 'apex';
 
 export const PART_NAMES: Record<Lang, Record<PartKey, string>> = {
+  zh: ZH_PARTS,
   en: {
     crown: 'Crown',
     root: 'Root',
@@ -308,12 +315,13 @@ export const PART_NAMES: Record<Lang, Record<PartKey, string>> = {
   },
 };
 
-const allLangs = (f: (l: Lang) => string): Names => ({ en: f('en'), sv: f('sv'), de: f('de'), es: f('es'), la: f('la') });
+const allLangs = (f: (l: Lang) => string): Names => ({ en: f('en'), sv: f('sv'), de: f('de'), es: f('es'), la: f('la'), zh: f('zh') });
 
 export const partNames = (k: PartKey): Names => allLangs((l) => PART_NAMES[l][k]);
 
 /** Short 3D-label names of tooth parts. */
 export const PART_SHORT: Record<Lang, Record<'pdl' | 'cej' | 'apex' | 'apical-foramen' | 'pulp-horn' | 'canal', string>> = {
+  zh: { pdl: '牙周膜', cej: '釉牙骨质界', apex: '根尖', 'apical-foramen': '根尖孔', 'pulp-horn': '髓角', canal: '根管' },
   en: { pdl: 'PDL', cej: 'CEJ', apex: 'Apex', 'apical-foramen': 'Apical foramen', 'pulp-horn': 'Pulp horn', canal: 'Canal' },
   sv: { pdl: 'PDL', cej: 'ECG', apex: 'Apex', 'apical-foramen': 'Foramen apicale', 'pulp-horn': 'Pulpahorn', canal: 'Kanal' },
   de: { pdl: 'Desmodont', cej: 'SZG', apex: 'Apex', 'apical-foramen': 'Foramen apicale', 'pulp-horn': 'Pulpahorn', canal: 'Kanal' },
@@ -322,8 +330,9 @@ export const PART_SHORT: Record<Lang, Record<'pdl' | 'cej' | 'apex' | 'apical-fo
 };
 export const partShort = (k: keyof (typeof PART_SHORT)['en']): Names => allLangs((l) => PART_SHORT[l][k]);
 
-export const pulpHornNames = (n: string): Names => ({ en: `Pulp horn ${n}`, sv: `Pulpahorn ${n}`, de: `Pulpahorn ${n}`, es: `Cuerno pulpar ${n}`, la: `Cornu pulpae ${n}` });
+export const pulpHornNames = (n: string): Names => ({ en: `Pulp horn ${n}`, sv: `Pulpahorn ${n}`, de: `Pulpahorn ${n}`, es: `Cuerno pulpar ${n}`, la: `Cornu pulpae ${n}`, zh: `髓角 ${n}` });
 export const apicalForamenNames = (abbr: Names): Names => ({
+  zh: `根尖孔（${abbr.zh}）`,
   en: `Apical foramen (${abbr.en})`,
   sv: `Foramen apicale (${abbr.sv})`,
   de: `Foramen apicale (${abbr.de})`,
@@ -370,7 +379,7 @@ export function rootNames(label: string): Names | undefined {
   if (label === 'single') return partNames('root');
   const w = ROOT_WORD[label];
   if (!w) return undefined;
-  return { en: `${cap(label)} root`, sv: `${w.sv} rot`, de: `${w.de} Wurzel`, es: `Raíz ${esFem(w.es)}`, la: `Radix ${w.la}` };
+  return { en: `${cap(label)} root`, sv: `${w.sv} rot`, de: `${w.de} Wurzel`, es: `Raíz ${esFem(w.es)}`, la: `Radix ${w.la}`, zh: `${ZH_ROOTS[label]}根` };
 }
 
 /** German adjective ending for a masculine noun (der Kanal): "Mesiale" → "Mesialer". */
@@ -384,8 +393,11 @@ const esAbbr = (abbr: string) => abbr.replace(/B/g, 'V');
  * its index (buccal first) and the arch.
  */
 export function canalNames(root: string, n: number, i: number, arch: Arch): { names: Names; abbr: Names } {
-  const abbrs = (a: string): Names => ({ en: a, sv: a, de: a, es: esAbbr(a), la: a });
-  const canal = (en: string, sv: string, de: string, es: string, la: string, abbr: string) => ({ names: { en, sv, de, es, la }, abbr: abbrs(abbr) });
+  const abbrs = (a: string): Names => ({ en: a, sv: a, de: a, es: esAbbr(a), la: a, zh: a });
+  const canal = (en: string, sv: string, de: string, es: string, la: string, abbr: string) => {
+    const terms: Record<string, string> = { M: '近中根管', D: '远中根管', B: '颊侧根管', P: '腭侧根管', L: '舌侧根管', MB: '近中颊侧根管', ML: '近中舌侧根管', DB: '远中颊侧根管', DL: '远中舌侧根管', MB1: '近中颊侧第一根管（MB1）', MB2: '近中颊侧第二根管（MB2）' };
+    return { names: { en, sv, de, es, la, zh: terms[abbr] ?? `${ZH_ROOTS[root] ?? root}根管` }, abbr: abbrs(abbr) };
+  };
   if (root === 'single') return { names: partNames('root-canal'), abbr: partShort('canal') };
   if (n === 1) {
     const w = ROOT_WORD[root];
@@ -522,12 +534,12 @@ const SIDE_WORD: Record<Side, Tr> = {
 /** Names of a non-tooth structure; English comes from its definition. Undefined when a translation is missing. */
 export function structureNames(id: string, en: string): Names | undefined {
   const exact = EXACT[id];
-  if (exact) return { en, ...exact };
+  if (exact) return { en, ...exact, zh: ZH_STRUCTURES[id] };
   const m = /^(.*)-(right|left)$/.exec(id);
   const sided = m ? SIDED[m[1]] : undefined;
   if (!m || !sided) return undefined;
   const side = SIDE_WORD[m[2] as Side];
-  return { en, sv: `${sided.sv} (${side.sv})`, de: `${sided.de} (${side.de})`, es: `${sided.es} (${side.es})`, la: `${sided.la} (${side.la})` };
+  return { en, sv: `${sided.sv} (${side.sv})`, de: `${sided.de} (${side.de})`, es: `${sided.es} (${side.es})`, la: `${sided.la} (${side.la})`, zh: `${ZH_STRUCTURES[m[1]]}（${m[2] === 'right' ? '右侧' : '左侧'}）` };
 }
 
 /**
@@ -536,7 +548,7 @@ export function structureNames(id: string, en: string): Names | undefined {
  */
 export function baseStructureNames(key: string, en: string, sided: boolean): Names | undefined {
   const t = sided ? SIDED[key] : EXACT[key];
-  return t ? { en, ...t } : undefined;
+  return t ? { en, ...t, zh: ZH_STRUCTURES[key] } : undefined;
 }
 
 /** Short 3D-label names of non-tooth structures, where English has one (by base id). */

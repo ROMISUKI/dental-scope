@@ -1,4 +1,5 @@
 /** Script data and playback are independent of React and the anatomy engine. */
+import type { Manifest } from '../anatomy/types';
 export interface TourStep {
   id: string;
   target?: string;
@@ -44,6 +45,27 @@ export const FIRST_VISIT_TOUR: readonly TourStep[] = [
   { id: 'nerves', target: 'preset-nerves', action: 'click', waitFor: { asset: 'neurovascular' }, panel: 'layers', hold: 5500 },
   { id: 'ready', action: 'finish', hold: 0 },
 ];
+
+/** Surface annotations belong to the retained schematic meshes, never to unannotated scans. */
+export function tourForManifest(manifest: Manifest): readonly TourStep[] {
+  if (manifest.teeth[String(FIRST_VISIT_TOOTH)]?.surfaceFeatures?.length) return FIRST_VISIT_TOUR;
+  const example = Object.entries(manifest.teeth).find(([, tooth]) => ['first-molar', 'second-molar', 'third-molar'].includes(tooth.type) && tooth.surfaceFeatures?.some(f => f.key === 'central-groove'));
+  // Scans can still be rotated to named views but do not have labelled surface overlays.
+  if (!example) {
+    // The first camera preset enters dissection itself, so use Explore inside before that preset.
+    const inside = FIRST_VISIT_TOUR.find(step => step.id === 'inside')!;
+    return FIRST_VISIT_TOUR.flatMap(step => {
+      if (['surfaces', 'surface-feature', 'surface-description', 'surface-hide', 'surface-tooth', 'inside'].includes(step.id)) return [];
+      return step.id === 'surface-angle' ? [inside, step] : [step];
+    });
+  }
+  const fdi = Number(example[0]);
+  const rename = (value: string | undefined) => value?.replace(/36\b/g, String(fdi));
+  return FIRST_VISIT_TOUR.map(step => ({ ...step,
+    target: rename(step.target), value: rename(step.value), loadTooth: step.loadTooth === FIRST_VISIT_TOOTH ? fdi : step.loadTooth,
+    waitFor: step.waitFor ? { ...step.waitFor, selectedId: rename(step.waitFor.selectedId), dissectFdi: step.waitFor.dissectFdi === FIRST_VISIT_TOOTH ? fdi : step.waitFor.dissectFdi } : undefined,
+  }));
+}
 
 export interface TourPlayback {
   paused: () => boolean;

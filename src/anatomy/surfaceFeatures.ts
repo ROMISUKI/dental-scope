@@ -1,5 +1,6 @@
 import { LANGS, type Lang } from '../i18n/lang.ts';
 import type { Names } from '../i18n/anatomy.ts';
+import { ZH_SURFACES } from '../i18n/zh-anatomy.ts';
 
 type Translation = [string, string, string, string, string];
 const definitions: Record<string, { names: Translation; description: Translation }> = {};
@@ -61,7 +62,7 @@ define('lingual-triangular-ridge', ['Lingual / palatal triangular ridge', 'Lingu
 define('mesial-marginal-groove', ['Mesial marginal groove', 'Mesial marginalfåra', 'Mesiale Randleistenfurche', 'Surco marginal mesial', 'Sulcus marginalis mesialis'], ['In this upper first premolar example, the developmental groove continues from the mesial end of the central groove across the mesial marginal ridge onto the proximal crown surface. Its extent varies between teeth.', 'I detta exempel av första överkäkspremolaren fortsätter utvecklingsfåran från centralfårans mesiala ände över den mesiala marginalåsen till kronans approximalyta. Utbredningen varierar mellan tänder.', 'In diesem Beispiel des oberen ersten Prämolaren setzt sich die Entwicklungsfurche vom mesialen Ende der Zentralfurche über die mesiale Randleiste auf die approximale Kronenfläche fort. Ihre Ausdehnung variiert.', 'En este ejemplo de primer premolar superior, el surco de desarrollo continúa desde el extremo mesial del surco central, cruza la cresta marginal mesial y llega a la cara proximal de la corona. Su extensión varía.', 'In hoc exemplo premolaris primi superioris sulcus evolutionis ab extremo mesiali sulci centralis trans cristam marginalem mesialem ad superficiem proximalem coronae transit. Extensio inter dentes variat.']);
 
 export const SURFACE_FEATURE_KEYS = Object.keys(definitions);
-export const featureNames = (key: string): Names => Object.fromEntries(LANGS.map((l, i) => [l, definitions[key].names[i]])) as Names;
+export const featureNames = (key: string): Names => Object.fromEntries(LANGS.map((l, i) => [l, l === 'zh' ? ZH_SURFACES[key] : definitions[key].names[i]])) as Names;
 export const SURFACE_SOURCES = [
   { title: 'US Air Force Dental Laboratory manual, chapter 4: Dental Tooth Anatomy', url: 'https://dentaltechnology.org/en/reference-library/air-force-dental-laboratory-manual/volume-1/chapter-04.md' },
   { title: 'The Permanent Maxillary and Mandibular Premolar Teeth', url: 'https://www.intechopen.com/chapters/62386' },

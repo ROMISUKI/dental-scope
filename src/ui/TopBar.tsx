@@ -8,9 +8,12 @@ import { useServices } from './context';
 import { IconClose, IconExternal, IconInfo, IconMoon, IconSearch, IconSun, IconPlay, IconChevron } from './icons';
 import { TOUR_TEXT } from '../i18n/tour';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { replacementLabel } from '../content/toothfairy3';
 
 export function Identity() {
   const m = useT();
+  const { registry } = useServices();
+  const lang = useApp(s => s.lang);
   return (
     <>
       <header className="ds-identity">
@@ -24,6 +27,7 @@ export function Identity() {
             </a>
           )}
         </p>
+        {registry.manifest.replacement && <p className="ds-replacement-edition" data-testid="replacement-edition" aria-label={replacementLabel(registry.manifest, lang)}><span className="ds-edition-full">{replacementLabel(registry.manifest, lang)}</span><span className="ds-edition-compact">TF3 · {registry.manifest.replacement.completed.length}/32</span></p>}
       </header>
     </>
   );

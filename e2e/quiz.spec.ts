@@ -74,6 +74,10 @@ test('the quiz layout keeps the title, prompt and controls clear of each other',
       const b = (await el.boundingBox())!;
       expect(b.x >= title.x + title.width || b.y >= title.y + title.height).toBe(true);
     }
+    const edition = (await page.locator('.ds-replacement-edition').boundingBox())!;
+    const prompt = (await page.locator('.ds-quiz-prompt').boundingBox())!;
+    expect(edition.y + edition.height <= prompt.y).toBe(true);
+    expect(await isUncovered(page, '.ds-credit button')).toBe(true);
   }
 });
 

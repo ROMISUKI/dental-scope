@@ -3,7 +3,21 @@ import { describe, expect, it } from 'vitest';
 import type { Registry } from '../anatomy/registry';
 import type { ManifestTooth } from '../anatomy/types';
 import { createTissueMaterial } from './materials';
-import { colorToothShell, shadeEnamelCrevices } from './toothShading';
+import { colorToothShell, shadeEnamelCrevices, smoothToothNormals } from './toothShading';
+
+it('smooths neighboring scan normals without changing mesh or averaging a sharp crease', () => {
+  const geo = new THREE.BufferGeometry().setIndex([0, 1, 2]);
+  const points = [0, 0, 0, 1, 0, 0, 0, 1, 0];
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute([0, 0, 1, 0.2, 0, Math.sqrt(0.96), 0, 1, 0], 3));
+  smoothToothNormals(geo);
+  const normals = geo.getAttribute('normal');
+  expect(normals.getX(0)).toBeGreaterThan(0.05);
+  expect(Math.abs(normals.getX(0) - normals.getX(1))).toBeLessThan(0.02);
+  expect(normals.getY(2)).toBe(1);
+  expect(Array.from(geo.getAttribute('position').array)).toEqual(points);
+  expect(Array.from(geo.getIndex()!.array)).toEqual([0, 1, 2]);
+});
 
 /** An indexed, bumpy test surface: concave and convex vertices, like a real crown. */
 function bumpyGeometry(): THREE.BufferGeometry {

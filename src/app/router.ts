@@ -38,6 +38,7 @@ function writeUrl(path: string, push: boolean) {
   const url = HASH ? `#${path.replace(/^\.?/, '')}` : path + location.search;
   if (push) history.pushState(null, '', url);
   else history.replaceState(null, '', url);
+  if (HASH) window.dispatchEvent(new Event('ds:navigation'));
 }
 
 export interface Route {
@@ -49,7 +50,7 @@ export interface Route {
 
 export function parsePath(path: string, registry: Registry): Route {
   const p = !HASH && path.startsWith(BASE) ? path.slice(BASE.length) : path;
-  const credits = /^\/credits(?:\/(sv|de|es|la))?\/?$/.exec(p);
+  const credits = /^\/credits(?:\/(sv|de|es|la|zh))?\/?$/.exec(p);
   if (credits) return { id: null, dissect: false, credits: true, lang: credits[1] as Lang | undefined };
   let m = /^\/tooth\/(\d{2})(\/dissect)?\/?$/.exec(p);
   if (m && registry.get(`tooth-${m[1]}`)) return { id: `tooth-${m[1]}`, dissect: !!m[2] };
@@ -99,6 +100,7 @@ export function startRouter(engine: Engine, registry: Registry): () => void {
   navigationHandler = runNavigation;
 
   const apply = async (path: string) => {
+    if (path.startsWith('/docs/')) return; // embedded reading pages overlay, and preserve, the current scene
     const request = ++revision;
     navigating = false;
     engine.cancelSelection();

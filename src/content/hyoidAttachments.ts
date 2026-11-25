@@ -75,6 +75,20 @@ export const HYOID_SOURCES = [
   { title: 'NCBI: Thyrohyoid membrane', url: 'https://www.ncbi.nlm.nih.gov/books/NBK532995/' },
 ];
 export function hyoidAttachments(lang: Lang) {
+  if (lang === 'zh') {
+    const translated: [string, string][] = [
+      ['茎突舌骨韧带', '连接颞骨茎突与舌骨小角，是韧带而非两骨之间的关节。'],
+      ['茎突舌骨肌', '从茎突至舌骨体与大角交界附近，上提并后牵舌骨。'],
+      ['二腹肌', '前腹起于下颌骨，后腹起于颞骨乳突切迹。纤维袢将中间腱固定于舌骨，可上提舌骨或辅助张口。'],
+      ['下颌舌骨肌', '从下颌舌骨线至中线肌缝和舌骨体，组成大部分口底肌性结构，上提口底和舌骨。'],
+      ['颏舌骨肌', '在下颌舌骨肌上方，从下颌内面的下颏棘至舌骨体，将舌骨牵向前上方。'],
+      ['胸骨舌骨肌', '连接胸骨柄及邻近锁骨内侧区与舌骨体，帮助下降并稳定舌骨。'],
+      ['肩胛舌骨肌', '以两腹和中间腱连接肩胛骨与舌骨，帮助下降并稳定舌骨。'],
+      ['甲状舌骨肌', '连接喉的甲状软骨与舌骨体、大角；依固定端不同，可下降舌骨或上提喉。'],
+      ['甲状舌骨膜', '舌骨与甲状软骨之间的结缔组织膜，将舌骨连接于喉。此处以文字说明，不在图中作为肌肉线显示。'],
+    ];
+    return attachments.map((a, i) => ({ ...a, name: translated[i][0], description: translated[i][1] }));
+  }
   const index = LANGS.indexOf(lang);
   return attachments.map((a) => ({ ...a, description: a.description[index] }));
 }

@@ -1,11 +1,11 @@
 import type { Names } from '../i18n/anatomy.ts';
 import type { Lang } from '../i18n/lang.ts';
-export const PARANASAL_NAMES: Record<string, Omit<Names, 'en'>> = {
+export const PARANASAL_NAMES: Record<string, Omit<Names, 'en' | 'zh'>> = {
   'paranasal-sinuses': { sv: 'Bihålor', de: 'Nasennebenhöhlen', es: 'Senos paranasales', la: 'Sinus paranasales' },
   'frontal-sinus': { sv: 'Pannbihåla', de: 'Stirnhöhle', es: 'Seno frontal', la: 'Sinus frontalis' },
   'sphenoidal-sinus': { sv: 'Kilbensbihåla', de: 'Keilbeinhöhle', es: 'Seno esfenoidal', la: 'Sinus sphenoidalis' },
 };
-const summaries: Record<string, Record<Lang, string>> = {
+const summaries: Record<string, Record<Exclude<Lang, 'zh'>, string>> = {
   'maxillary-sinus': {
     en: 'An air-filled cavity in the body of the maxilla, below the orbit and lateral to the nasal cavity. Its floor lies near the roots of the upper premolars and molars. Mucus passes toward an opening high on its medial wall and then into the middle nasal meatus. The displayed space is derived from the atlas maxilla with approximate clearances; its ostium and drainage pathway are not modeled.',
     sv: 'Ett luftfyllt hålrum i överkäksbenets kropp, under ögonhålan och lateralt om näshålan. Golvet ligger nära de övre premolarernas och molarernas rötter. Slem förs mot en öppning högt på den mediala väggen och vidare till mellersta näsgången. Det visade rummet är härlett från atlasens överkäksben med ungefärliga avstånd; ostium och dränageväg är inte modellerade.',
@@ -35,6 +35,6 @@ const summaries: Record<string, Record<Lang, string>> = {
     la: 'Spatium aerium in corpore ossis sphenoidalis, post cavitatem nasi et cellulas ethmoidales, infra regionem sellarem. Parietes nervis opticis et arteriis carotidibus internis proximi sunt. In recessum sphenoethmoidalem aperitur. Spatia ostensa schematica sunt; septa, pneumatisatio et relationes neurovasculares hic non fictae variant neque ex hoc exemplo aestimantur.',
   },
 };
-export function paranasalContent(lang: Lang) {
+export function paranasalContent(lang: Exclude<Lang, 'zh'>) {
   return Object.fromEntries(Object.entries(summaries).map(([key, summary]) => [key, { summary: summary[lang], sources: [{ title: 'StatPearls: Nose Paranasal Sinuses', url: 'https://www.ncbi.nlm.nih.gov/sites/books/NBK499826/' }], related: key === 'paranasal-sinuses' ? ['maxillary-sinus', 'frontal-sinus', 'sphenoidal-sinus'] : key === 'maxillary-sinus' ? ['paranasal-sinuses', 'maxilla', 'maxillary-alveolar-process', 'infraorbital-nerve'] : ['paranasal-sinuses', key === 'frontal-sinus' ? 'frontal-bone' : 'sphenoid-bone'] }]));
 }

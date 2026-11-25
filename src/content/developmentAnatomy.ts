@@ -11,6 +11,13 @@ export const DEVELOPMENT_SOURCES = [
 
 /** Each primary tooth type has its own description; never reuse adult premolar text. */
 const PRIMARY: Record<Lang, readonly string[]> = {
+  zh: [
+    '乳中切牙位于中线旁、乳侧切牙近中，其切缘帮助咬断食物，在替牙期由恒中切牙替换。',
+    '乳侧切牙位于乳中切牙与乳尖牙之间，参与构成前牙切缘，由恒侧切牙替换。',
+    '乳尖牙位于乳侧切牙与第一乳磨牙之间的牙弓转角处，尖锐牙冠帮助撕裂食物，由恒尖牙替换。',
+    '第一乳磨牙位于乳尖牙后、第二乳磨牙前，宽冠帮助压碎食物。第一恒前磨牙在其牙根之间及下方区域发育并替换它。',
+    '第二乳磨牙位于第一乳磨牙后，帮助研磨食物，由第二恒前磨牙替换。第一恒磨牙在其后方萌出，并不替换它。',
+  ],
   en: [
     'The primary central incisor lies beside the midline, mesial to the lateral incisor. Its cutting edge helps bite food; a permanent central incisor succeeds it during mixed dentition.',
     'The primary lateral incisor lies between the central incisor and canine. It contributes to the anterior cutting edge and is replaced by a permanent lateral incisor.',
@@ -49,6 +56,7 @@ const PRIMARY: Record<Lang, readonly string[]> = {
 };
 
 const ARCH_LOCATION: Record<Lang, Record<'maxillary' | 'mandibular', string>> = {
+  zh: { maxillary: '位于上颌牙弓，由上颌牙槽部支持，与下牙弓相对。', mandibular: '位于下颌牙弓，由下颌牙槽部支持，与上牙弓相对。' },
   en: { maxillary: 'In the upper dental arch, supported by the alveolar part of the maxilla; it opposes the lower arch.', mandibular: 'In the lower dental arch, supported by the alveolar part of the mandible; it opposes the upper arch.' },
   sv: { maxillary: 'I överkäkens tandbåge, med stöd i maxillans alveolära del; den möter underkäkens tandbåge.', mandibular: 'I underkäkens tandbåge, med stöd i mandibulans alveolära del; den möter överkäkens tandbåge.' },
   de: { maxillary: 'Im oberen Zahnbogen, getragen vom Alveolarteil der Maxilla; dem unteren Zahnbogen gegenüberliegend.', mandibular: 'Im unteren Zahnbogen, getragen vom Alveolarteil der Mandibula; dem oberen Zahnbogen gegenüberliegend.' },

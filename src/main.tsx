@@ -1,11 +1,11 @@
 import { StrictMode } from 'react';
-import { inject } from '@vercel/analytics';
 import { createRoot } from 'react-dom/client';
 import { Registry } from './anatomy/registry';
 import { loadManifest } from './engine/assets';
 import { Engine } from './engine/Engine';
 import { buildIndex } from './search/search';
-import { getState, restorePreferences } from './state/store';
+import { getState, restorePreferences, setState } from './state/store';
+import { offlineBundle } from './app/offline';
 import { App } from './ui/App';
 import { ServicesContext } from './ui/context';
 import { t } from './i18n';
@@ -18,10 +18,8 @@ import '@fontsource-variable/source-serif-4/opsz.css';
 import './styles/tokens.css';
 import './styles/app.css';
 
-// Vercel Web Analytics: page views and visitors (cookieless); only collects on the Vercel deployment
-inject();
-
 async function boot() {
+  if (offlineBundle()) setState({ lang: 'zh' });
   restorePreferences();
   document.documentElement.lang = getState().lang;
   const root = createRoot(document.getElementById('root')!);
