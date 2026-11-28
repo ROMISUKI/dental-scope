@@ -2,6 +2,8 @@
 
 **[在线打开图谱](https://romisuki.github.io/dental-scope/)** · **[下载离线 HTML][download]**
 
+**v2.0.1 修复：** 修正 27、36、37 号牙在部分开髓演示阶段出现的模型尖刺和几何越界。
+
 [简体中文](#简体中文) · [English](#english) · [署名与许可 / Credits & Licenses](#credits-and-licenses--署名与许可)
 
 > **v2.0.0 重大更新 / Major Release:** 32 颗恒牙全量重建为瓷感柔光对称牙列并按教材标准比例对齐咬合面；「练习」模式原生整合 **28 颗恒牙开髓教学与练习**（16 阶段车针动画、手绘开髓口自动评级、三维剖切）；自研 `endo-3` 增量差分压缩将全套离线单文件控制在 **54.7 MB**。
@@ -34,7 +36,7 @@
 
 ### 下载与直接运行（离线单文件版）
 
-1. [直接下载单文件离线 HTML（约 54.7 MB）][download]，或前往 [v2.0.0 发布页][release] 查看 `SHA256SUMS.txt` 与完整更新说明。
+1. [直接下载单文件离线 HTML（约 58.3 MB）][download]，或前往 [v2.0.1 发布页][release] 查看 `SHA256SUMS.txt` 与更新说明。
 2. 下载后直接用新版 **Chrome** 或 **Edge** 双击打开即可使用，无需安装软件、启动服务器或联网。
 3. 右上角可随时切换 **中 / EN** 界面语言、**FDI / UNI / PAL** 牙位编号体系与明暗主题。
 
@@ -93,7 +95,7 @@ An unofficial educational fork of [Dental Scope][upstream], maintained by **段�
 
 ### Download and Run Offline
 
-1. [Download the standalone offline HTML (~54.7 MB)][download], or visit the [v2.0.0 release page][release] for `SHA256SUMS.txt` and release notes.
+1. [Download the standalone offline HTML (~58.3 MB)][download], or visit the [v2.0.1 release page][release] for `SHA256SUMS.txt` and release notes.
 2. Open the downloaded HTML directly in a modern version of **Chrome** or **Edge**. No installation, local server, or internet connection is required.
 3. Use the top bar to switch between **中文 / English**, **FDI / Universal / Palmer** numbering, and light/dark themes.
 
@@ -137,7 +139,7 @@ npm run build:offline # Standalone single-file HTML -> dist-offline/
 
 The full license texts and source notices are also bundled inside **About → Licenses / Sources** in the HTML viewer and in [public/endo/notices.txt](public/endo/notices.txt).
 
-[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.0/Dental-Scope-Alveolar-Jaw.html
-[release]: https://github.com/ROMISUKI/dental-scope/releases/tag/tf3-32-endo-v2.0.0
+[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.1/Dental-Scope-v2.0.1.html
+[release]: https://github.com/ROMISUKI/dental-scope/releases/tag/tf3-32-endo-v2.0.1
 [upstream]: https://github.com/Yoosseph/dental-scope/tree/dc5b454bb678971fef8e7f0b343c0c95771f8078
 [by-sa]: https://creativecommons.org/licenses/by-sa/4.0/

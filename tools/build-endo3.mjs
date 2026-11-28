@@ -14,8 +14,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { MeshoptSimplifier } from 'meshoptimizer';
+import Module from 'manifold-3d';
 
 await MeshoptSimplifier.ready;
+const manifoldWasm = await Module();
+manifoldWasm.setup();
+const { Manifold, Mesh: ManifoldMesh } = manifoldWasm;
 
 const V20_HTML = resolve('C:/Users/段小段/OneDrive - MSFT/文档/常规问题/牙齿开髓3D软件/成品/牙髓三维课堂-v1.5.20.html');
 const OUT_DIR = resolve(import.meta.dirname, '..', 'public', 'endo');
@@ -97,6 +101,151 @@ function decodeEndo2(rawBuf) {
     faces: new Uint32Array(rawBuf.buffer, rawBuf.byteOffset + base + g.offset, g.triangles),
   }));
   return { hdr, pools, geometries };
+}
+
+function toManifold(positions, triangles, faces) {
+  const map = new Int32Array(positions.length / 3).fill(-1);
+  const verts = [];
+  const idx = new Uint32Array(faces.length * 3);
+  let nv = 0;
+  for (let i = 0; i < faces.length; i++) {
+    const f = faces[i] * 3;
+    for (let k = 0; k < 3; k++) {
+      const ov = triangles[f + k];
+      let mv = map[ov];
+      if (mv === -1) {
+        mv = nv++;
+        map[ov] = mv;
+        verts.push(positions[ov * 3], positions[ov * 3 + 1], positions[ov * 3 + 2]);
+      }
+      idx[i * 3 + k] = mv;
+    }
+  }
+  const mesh = new ManifoldMesh({ numProp: 3, vertProperties: new Float32Array(verts), triVerts: idx });
+  mesh.merge();
+  return new Manifold(mesh);
+}
+
+function facesYBounds(positions, triangles, faces) {
+  let yMin = Infinity;
+  let yMax = -Infinity;
+  for (let i = 0; i < faces.length; i++) {
+    const f = faces[i] * 3;
+    for (let k = 0; k < 3; k++) {
+      const y = positions[triangles[f + k] * 3 + 1];
+      if (y < yMin) yMin = y;
+      if (y > yMax) yMax = y;
+    }
+  }
+  return [yMin, yMax];
+}
+
+/**
+ * Fix upstream CSG boolean overflow artifacts (e.g. bur-sweep spikes protruding
+ * above CEJ/crown on tooth 37 stages 12/16, tooth 27 stages 8/10/13/14, tooth 36
+ * stages 13-15) by clipping any out-of-bounds stage back to Stage 0's solid.
+ */
+function sanitizeOutOfBoundsStages(tid, layer, positions, triangles, geomFacesList) {
+  if (geomFacesList.length <= 1) {
+    return { positions, triangles, geomFacesList, fixedStages: [] };
+  }
+  const [yMin0, yMax0] = facesYBounds(positions, triangles, geomFacesList[0]);
+  const tol = 0.03;
+
+  const badIndices = [];
+  for (let k = 1; k < geomFacesList.length; k++) {
+    const [yMin, yMax] = facesYBounds(positions, triangles, geomFacesList[k]);
+    if (yMin < yMin0 - tol || yMax > yMax0 + tol) {
+      badIndices.push(k);
+    }
+  }
+  if (badIndices.length === 0) {
+    return { positions, triangles, geomFacesList, fixedStages: [] };
+  }
+
+  const extraPos = [];
+  const extraTri = [];
+  const baseVertCount = positions.length / 3;
+  const baseTriCount = triangles.length / 3;
+  let nextVert = baseVertCount;
+  let nextTri = baseTriCount;
+
+  const outFaces = geomFacesList.slice();
+  const m0 = toManifold(positions, triangles, geomFacesList[0]);
+  const badSet = new Set(badIndices);
+  const fixedStages = [];
+
+  for (const k of badIndices) {
+    let cleaned;
+    try {
+      const ms = toManifold(positions, triangles, geomFacesList[k]);
+      try {
+        if (layer === 'dentin-radicular') {
+          cleaned = ms.trimByPlane([0, -1, 0], -yMax0);
+          // Guard against reverted/bloated boolean volume (e.g. tooth 27 stage 14)
+          const prevFaces = outFaces[k - 1];
+          const prevIdx = new Uint32Array(prevFaces.length * 3);
+          const curPos = extraPos.length ? Float32Array.from([...positions, ...extraPos]) : positions;
+          const curTri = extraTri.length ? Uint32Array.from([...triangles, ...extraTri]) : triangles;
+          for (let i = 0; i < prevFaces.length; i++) {
+            const f = prevFaces[i] * 3;
+            prevIdx[i * 3] = curTri[f];
+            prevIdx[i * 3 + 1] = curTri[f + 1];
+            prevIdx[i * 3 + 2] = curTri[f + 2];
+          }
+          const prevVol = Math.abs(signedVolume(curPos, prevIdx));
+          if (cleaned.volume() > prevVol + 1.0) {
+            const mPrev = toManifold(curPos, curTri, prevFaces);
+            const intersected = Manifold.intersection(cleaned, mPrev);
+            mPrev.delete();
+            cleaned.delete();
+            cleaned = intersected;
+          }
+        } else {
+          cleaned = Manifold.intersection(ms, m0);
+        }
+      } finally {
+        ms.delete();
+      }
+    } catch {
+      cleaned = null;
+    }
+
+    if (cleaned && cleaned.numTri() > 0) {
+      const mesh = cleaned.getMesh();
+      const vStart = nextVert;
+      const tStart = nextTri;
+      const vp = mesh.vertProperties;
+      const tv = mesh.triVerts;
+      for (let i = 0; i < vp.length; i++) extraPos.push(vp[i]);
+      for (let i = 0; i < tv.length; i++) extraTri.push(tv[i] + vStart);
+      const addedTris = tv.length / 3;
+      const newFaces = new Uint32Array(addedTris);
+      for (let i = 0; i < addedTris; i++) newFaces[i] = tStart + i;
+      nextVert += vp.length / 3;
+      nextTri += addedTris;
+      outFaces[k] = newFaces;
+      fixedStages.push(`${layer}#${k}(clipped:${addedTris})`);
+      cleaned.delete();
+    } else {
+      // Fallback for non-manifold broken boolean stage (e.g. tooth 27 stage 8): borrow nearest clean neighbor
+      const neighbor = (!badSet.has(k + 1) && k + 1 < outFaces.length) ? k + 1 : k - 1;
+      outFaces[k] = outFaces[neighbor];
+      fixedStages.push(`${layer}#${k}(fallback->#${neighbor})`);
+    }
+  }
+  m0.delete();
+
+  if (extraPos.length === 0) {
+    return { positions, triangles, geomFacesList: outFaces, fixedStages };
+  }
+  const mergedPos = new Float32Array(positions.length + extraPos.length);
+  mergedPos.set(positions, 0);
+  mergedPos.set(extraPos, positions.length);
+  const mergedTri = new Uint32Array(triangles.length + extraTri.length);
+  mergedTri.set(triangles, 0);
+  mergedTri.set(extraTri, triangles.length);
+  return { positions: mergedPos, triangles: mergedTri, geomFacesList: outFaces, fixedStages };
 }
 
 function compactAndQuantizePool(positions, triangles, geomFacesList, decimateTarget = 0) {
@@ -279,16 +428,27 @@ for (const tid of Object.keys(endoData.models).sort()) {
   const newPools = {};
   const newGeometries = new Array(geometries.length);
   const decimatedNotes = [];
+  const fixedNotes = [];
 
   for (const [layer, indices] of byLayer.entries()) {
     const p = pools[layer];
     const isUncutDecimatable = indices.length === 1 && (layer === 'cementum' || layer === 'dentin-radicular');
     const decTarget = isUncutDecimatable ? UNCUT_TARGET_TRIS : 0;
-    const origTriCount = p.triangles.length / 3;
-    const compacted = compactAndQuantizePool(
+    const sanitized = sanitizeOutOfBoundsStages(
+      tid,
+      layer,
       p.positions,
       p.triangles,
       indices.map((idx) => geometries[idx].faces),
+    );
+    if (sanitized.fixedStages.length > 0) {
+      fixedNotes.push(...sanitized.fixedStages);
+    }
+    const origTriCount = sanitized.triangles.length / 3;
+    const compacted = compactAndQuantizePool(
+      sanitized.positions,
+      sanitized.triangles,
+      sanitized.geomFacesList,
       decTarget,
     );
     if (decTarget > 0 && compacted.triangles < origTriCount) {
@@ -392,7 +552,8 @@ for (const tid of Object.keys(endoData.models).sort()) {
   const pct = (100 * (1 - gzOut.byteLength / origGz.byteLength)).toFixed(1);
   console.log(
     `tooth-${tid}: ${(origGz.byteLength / 1024 / 1024).toFixed(2)} MB -> ${(gzOut.byteLength / 1024 / 1024).toFixed(2)} MB (-${pct}%)`
-    + (decimatedNotes.length ? `  [decimated: ${decimatedNotes.join(', ')}]` : ''),
+    + (decimatedNotes.length ? `  [decimated: ${decimatedNotes.join(', ')}]` : '')
+    + (fixedNotes.length ? `  [fixed: ${fixedNotes.join(', ')}]` : ''),
   );
 }
 
