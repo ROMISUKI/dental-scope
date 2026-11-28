@@ -104,8 +104,11 @@ export function resolveMesh(meshKey: string, ctx: VisibilityContext): MeshVisual
   let v: MeshVisual = 'on';
 
   // categories: every category the mesh belongs to must allow it
-  for (const c of registry.categoriesOfMesh(meshKey)) {
+  const meshCategories = registry.categoriesOfMesh(meshKey);
+  for (const c of meshCategories) {
     const cs: CategoryState = state.categories[c] ?? 'on';
+    // A ghost jaw supplies context; its ridge keeps its own opacity. An off jaw still hides that arch.
+    if (cs === 'ghost' && (c === 'maxilla' || c === 'mandible') && meshCategories.includes('alveolar-bone')) continue;
     v = minVis(v, cs);
   }
   if (developmental && !owner.development) v = minVis(v, 'ghost');
@@ -114,7 +117,7 @@ export function resolveMesh(meshKey: string, ctx: VisibilityContext): MeshVisual
   // Ghosted skull and muscles stay out of the laid-out board and fade away there.
   if (owner.categories.some((c) => c === 'muscles' || c === 'skull') && (state.explode > 0 || state.explodePhase === 2)) v = minVis(v, 'ghost');
 
-  if (owner.toothFdi === undefined && boneSeeThrough(registry.categoriesOfMesh(meshKey), state, registry)) v = minVis(v, 'see-through');
+  if (owner.toothFdi === undefined && boneSeeThrough(meshCategories, state, registry)) v = minVis(v, 'see-through');
 
   // explicit hide / ghost on the structure or any ancestor
   const chain = [owner, ...registry.ancestors(ownerId)];

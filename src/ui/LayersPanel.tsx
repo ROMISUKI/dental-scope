@@ -92,6 +92,12 @@ function Categories() {
 function CategoryRow({ id, label, color, count, state, planned }: { id: CategoryId; label: string; color: string; count: number; state: CategoryState; planned: boolean }) {
   const m = useT();
   const text = interfaceText(useLang());
+  const solidJaw = useApp(s => id === 'alveolar-bone' && (s.categories.maxilla === 'on' || s.categories.mandible === 'on'));
+  const jawOnly = useApp(s => solidJaw && CATEGORIES.every(c =>
+    c.id === 'maxilla' || c.id === 'mandible' || c.id === 'alveolar-bone' || s.categories[c.id] === 'off'));
+  const fadeRidge = solidJaw && state === 'on';
+  const toggleState = solidJaw ? (fadeRidge ? 'ghost' : 'on') : (state === 'off' ? 'on' : 'off');
+  const toggleTitle = fadeRidge ? m.translucentX(label) : toggleState === 'off' ? m.hideX(label) : m.showX(label);
   if (planned) {
     return (
       <div className="ds-layer-row is-planned" role="listitem" title={m.notModeled}>
@@ -118,16 +124,16 @@ function CategoryRow({ id, label, color, count, state, planned }: { id: Category
         type="button"
         className={`ds-dot-toggle${on ? ' is-on' : ''}${state === 'ghost' ? ' is-ghost' : ''}`}
         style={{ '--dot': color, '--dot-ink': inkOn(color) } as React.CSSProperties}
-        onClick={() => actions.setCategory(id, on ? 'off' : 'on')}
+        onClick={() => actions.setCategory(id, toggleState)}
         aria-pressed={on}
-        aria-label={m.showX(label)}
-        title={on ? m.hideX(label) : m.showX(label)}
+        aria-label={solidJaw ? toggleTitle : m.showX(label)}
+        title={toggleTitle}
       >
         <span className="ds-dot-toggle-dot" aria-hidden="true">
           <IconCheck size={11} strokeWidth={2.6} />
         </span>
       </button>
-      <button type="button" className="ds-layer-name" onClick={() => actions.showOnlyCategory(id)} title={m.showOnlyX(label)} aria-label={m.showOnlyX(label)}>
+      <button type="button" className="ds-layer-name" onClick={() => jawOnly ? actions.setCategory(id, toggleState) : actions.showOnlyCategory(id)} title={jawOnly ? toggleTitle : m.showOnlyX(label)} aria-label={jawOnly ? toggleTitle : m.showOnlyX(label)}>
         {label}
       </button>
       <span className="ds-count" title={countLabel} aria-label={countLabel}>{count}</span>

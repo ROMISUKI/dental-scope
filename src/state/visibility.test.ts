@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Registry } from '../anatomy/registry';
 import type { Manifest } from '../anatomy/types';
-import { initialState, type AppState } from './store';
+import { actions, getState, initialState, type AppState } from './store';
 import { resolveMesh } from './visibility';
 
 const manifest = JSON.parse(readFileSync('public/models/manifest.json', 'utf8')) as Manifest;
@@ -11,6 +11,29 @@ const visual = (key: string, patch: Partial<AppState> = {}) =>
   resolveMesh(key, { registry, state: { ...initialState, ...patch }, loadedTeeth: new Set() });
 
 describe('see-through bone', () => {
+  it('shows both ridges against translucent jaws when only alveolar bone is requested', () => {
+    actions.showOnlyCategory('alveolar-bone');
+    const { categories } = getState();
+    for (const key of ['maxillary-alveolar-process-right', 'maxillary-alveolar-process-left', 'mandibular-alveolar-process']) {
+      expect(visual(key, { categories })).toBe('on');
+    }
+    for (const key of ['maxilla-right', 'maxilla-left', 'mandible-body']) expect(visual(key, { categories })).toBe('ghost');
+    expect(visual('tooth-36', { categories })).toBe('off');
+  });
+
+  it.each([
+    ['maxilla', 'maxilla-left', 'maxillary-alveolar-process-left', 'mandibular-alveolar-process'],
+    ['mandible', 'mandible-body', 'mandibular-alveolar-process', 'maxillary-alveolar-process-right'],
+  ] as const)('keeps the %s solid and changes only its ridge', (jaw, body, ridge, opposite) => {
+    actions.showOnlyCategory(jaw);
+    expect(visual(ridge, { categories: getState().categories })).toBe('on');
+    actions.setCategory('alveolar-bone', 'ghost');
+    const { categories } = getState();
+    expect(visual(body, { categories })).toBe('on');
+    expect(visual(ridge, { categories })).toBe('ghost');
+    expect(visual(opposite, { categories })).toBe('off');
+  });
+
   it('turns bone see-through while a nerve or vessel layer is on', () => {
     expect(initialState.categories.nerves).toBe('on');
     for (const k of ['mandible-body', 'mandibular-alveolar-process', 'maxilla-right']) expect(visual(k)).toBe('see-through');

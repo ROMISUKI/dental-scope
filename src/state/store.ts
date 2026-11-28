@@ -280,7 +280,14 @@ export const actions = {
     if (getState().hoveredId !== id) setState({ hoveredId: id });
   },
   setCategory(id: CategoryId, state: CategoryState) {
-    setState((s) => ({ categories: { ...s.categories, [id]: state }, passageIds: [] }));
+    setState((s) => {
+      const categories = { ...s.categories, [id]: state };
+      if ((id === 'maxilla' || id === 'mandible') && state === 'on') categories['alveolar-bone'] = 'on';
+      if (id === 'alveolar-bone' && state !== 'off' && categories.maxilla === 'off' && categories.mandible === 'off') {
+        categories.maxilla = categories.mandible = 'ghost';
+      }
+      return { categories, passageIds: [] };
+    });
   },
   setCategories(next: Partial<Record<CategoryId, CategoryState>>) {
     setState((s) => ({ categories: { ...s.categories, ...next }, passageIds: [], hidden: {}, ghosted: {}, isolateId: null, isolateContext: false }));
@@ -290,6 +297,8 @@ export const actions = {
       const next = { ...s.categories };
       for (const k of Object.keys(next) as CategoryId[]) next[k] = 'off';
       next[id] = 'on';
+      if (id === 'maxilla' || id === 'mandible') next['alveolar-bone'] = 'on';
+      if (id === 'alveolar-bone') next.maxilla = next.mandible = 'ghost';
       // tooth tissues require the teeth layer
       if (['enamel', 'dentin', 'cementum', 'dental-pulp', 'root-canals', 'periodontal-ligament'].includes(id)) {
         next['permanent-teeth'] = 'on';
