@@ -66,7 +66,7 @@ python tools/make_tooth_review.py
 
 The browser capture script expects a local Vite server (default port 5174) and Playwright/Chrome. `REVIEW_URL` and `PLAYWRIGHT_MODULE` can override those dependencies. `before` saves camera poses; `revised` replays them exactly for the 14-tooth comparison. Additional captures use the improved default framing. Baseline captures must be taken before overwriting the old assets; they cannot be reconstructed from the revised model.
 
-Review evidence: [matching-angle comparison](screenshots/tooth-review/index.html), [saved camera poses](screenshots/tooth-review/poses.json), and per-run `checks.json`. Contact sheets crop the model region for scanning; full screenshots preserve the UI. Engineering checks do not constitute medical approval or physical-device performance certification.
+Review evidence: the contact sheets under `screenshots/tooth-review/`, [saved camera poses](screenshots/tooth-review/poses.json) and the geometry/coherence reports linked below. Contact sheets crop the model region for scanning. The per-tooth capture sets are reproducible from the saved poses and the scripts above, so they are not kept in the repository. Engineering checks do not constitute medical approval or physical-device performance certification.
 
 ## Completed engineering verification
 
