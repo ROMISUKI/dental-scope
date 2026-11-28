@@ -8,7 +8,11 @@ export default defineConfig({
   workers: 1,
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:5176', reducedMotion: 'reduce', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+  use: {
+    baseURL: 'http://127.0.0.1:5176', reducedMotion: 'reduce', trace: 'retain-on-failure', screenshot: 'only-on-failure',
+    // The English accessibility tests use an explicit viewer language preference.
+    storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:5176', localStorage: [{ name: 'ds.lang', value: 'en' }] }] },
+  },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } },
     // Layout and touch checks use CSS pixels without the cost of a high-DPI framebuffer.

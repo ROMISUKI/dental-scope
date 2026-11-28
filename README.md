@@ -6,9 +6,9 @@
 
 > **v2.0.0 重大更新 / Major Release:** 32 颗恒牙全量重建为瓷感柔光对称牙列并按教材标准比例对齐咬合面；「练习」模式原生整合 **28 颗恒牙开髓教学与练习**（16 阶段车针动画、手绘开髓口自动评级、三维剖切）；自研 `endo-3` 增量差分压缩将全套离线单文件控制在 **54.7 MB**。
 
-| 32 牙瓷感柔光对称牙列 | 开髓三维剖切与 16 阶段动画 | 手绘开髓轮廓自动评级 |
+| 首页 | 全牙列 | 开髓评级 |
 | :---: | :---: | :---: |
-| ![32 牙柔光牙列](docs/screenshots/32-teeth-porcelain-arch.png) | ![开髓三维剖切演示](docs/screenshots/access-cavity-3d-section.png) | ![手绘开髓口自动评级](docs/screenshots/access-cavity-practice-rating.png) |
+| ![首页](docs/screenshots/atlas-home.png) | ![全牙列](docs/screenshots/atlas-dentition.png) | ![开髓评级](docs/screenshots/atlas-access-rating.png) |
 
 ---
 
@@ -137,7 +137,7 @@ npm run build:offline # Standalone single-file HTML -> dist-offline/
 
 The full license texts and source notices are also bundled inside **About → Licenses / Sources** in the HTML viewer and in [public/endo/notices.txt](public/endo/notices.txt).
 
-[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.0/Dental-Scope-Access-Tutorial-and-Grading.html
+[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.0/Dental-Scope-Alveolar-Jaw.html
 [release]: https://github.com/ROMISUKI/dental-scope/releases/tag/tf3-32-endo-v2.0.0
 [upstream]: https://github.com/Yoosseph/dental-scope/tree/dc5b454bb678971fef8e7f0b343c0c95771f8078
 [by-sa]: https://creativecommons.org/licenses/by-sa/4.0/

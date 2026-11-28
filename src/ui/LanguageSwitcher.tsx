@@ -1,5 +1,5 @@
 /**
- * Flag buttons for the interface language. English is the default; the choice is
+ * Flag buttons for the interface language. Chinese is the default; the choice is
  * remembered per browser. Flags are inline SVG (Windows does not draw flag emoji).
  */
 import { UI_LANGS, LANG_NATIVE, MESSAGES, useLang, useT, type Lang } from '../i18n';

@@ -4,8 +4,7 @@ import { Registry } from './anatomy/registry';
 import { loadManifest } from './engine/assets';
 import { Engine } from './engine/Engine';
 import { buildIndex } from './search/search';
-import { getState, restorePreferences, setState } from './state/store';
-import { offlineBundle } from './app/offline';
+import { getState, restorePreferences } from './state/store';
 import { App } from './ui/App';
 import { ServicesContext } from './ui/context';
 import { t } from './i18n';
@@ -19,7 +18,6 @@ import './styles/tokens.css';
 import './styles/app.css';
 
 async function boot() {
-  if (offlineBundle()) setState({ lang: 'zh' });
   restorePreferences();
   document.documentElement.lang = getState().lang;
   const root = createRoot(document.getElementById('root')!);

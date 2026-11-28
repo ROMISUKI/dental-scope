@@ -97,7 +97,7 @@ describe('credits popup deep links', () => {
 
   it('opens in place and returns to the same selected, dissected tooth when closed', () => {
     url = new URL('https://example.org/tooth/36/dissect?lang=en');
-    setState({ selectedId: 'tooth-36', dissectFdi: 36 });
+    setState({ selectedId: 'tooth-36', dissectFdi: 36, lang: 'en' });
     stop = startRouter(engine, registry);
     // The tooth route applies asynchronously; its engine mock has applied the scene.
     return Promise.resolve().then(() => {

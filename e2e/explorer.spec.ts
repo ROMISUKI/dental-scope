@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
+test.describe('new viewer language', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test('opens in Chinese on the first visit', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+    await expect(page.locator('[data-tour="replay"]:visible')).toBeVisible();
+    await expect(page.locator('.ds-lang-select')).toHaveValue('zh');
+  });
+});
+
 test('a fresh visit leaves the guide closed until playback is requested', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.ds-quiz-new:visible')).toBeVisible();
