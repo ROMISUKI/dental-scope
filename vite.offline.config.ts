@@ -97,7 +97,7 @@ function standalone(): Plugin {
       output = output.replace('</body>', () => `${scripts.join('\n')}</body>`);
       if (/<script\b[^>]*\bsrc=|<link\b[^>]*rel="(?:stylesheet|modulepreload)"/.test(output)) throw new Error('External runtime dependency in standalone HTML');
       for (const key of Object.keys(bundle)) delete bundle[key];
-      this.emitFile({ type: 'asset', fileName: 'Dental-Scope-32牙柔光开髓一体版.html', source: output });
+      this.emitFile({ type: 'asset', fileName: '口腔解剖图谱-新增开髓教学与评级.html', source: output });
     },
   };
 }

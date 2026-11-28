@@ -13,7 +13,7 @@ import { tourForManifest } from '../src/app/tour.ts';
 import { Registry } from '../src/anatomy/registry.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const artifact = resolve(process.argv[2] ?? join(root, 'dist-offline/Dental-Scope-ToothFairy3-32牙版.html'));
+const artifact = resolve(process.argv[2] ?? join(root, 'dist-offline/口腔解剖图谱-新增开髓教学与评级.html'));
 const bytes = readFileSync(artifact);
 const sha256 = createHash('sha256').update(bytes).digest('hex');
 const output = join(root, 'qa-results', `offline-${sha256.slice(0, 12)}`);

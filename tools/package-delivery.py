@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(r'X:\Dental3D\revisions\dental-scope-smooth-endo')
 DEST = Path(r'C:\Users\段小段\OneDrive - MSFT\文档\常规问题\DentalScope-ToothFairy3-32牙柔光版')
-HTML_NAME = 'Dental-Scope-32牙柔光开髓一体版.html'
-ZIP_NAME = 'Dental-Scope-32牙柔光开髓一体版源码.zip'
+HTML_NAME = '口腔解剖图谱-新增开髓教学与评级.html'
+ZIP_NAME = '口腔解剖图谱-新增开髓教学与评级源码.zip'
 
 src_html = ROOT / 'dist-offline' / HTML_NAME
 dst_html = DEST / HTML_NAME

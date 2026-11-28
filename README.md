@@ -1,6 +1,8 @@
-# Dental Scope · 32 牙柔光与开髓一体版 / Porcelain-Smooth 32-Tooth & Access Cavity Edition
+# 口腔解剖图谱 / Dental Scope
 
-[简体中文](#简体中文) · [English](#english) · [下载单文件离线版 / Download Offline HTML][release] · [署名与许可 / Credits & Licenses](#credits-and-licenses--署名与许可)
+**[在线打开图谱](https://romisuki.github.io/dental-scope/)** · **[下载离线 HTML][download]**
+
+[简体中文](#简体中文) · [English](#english) · [署名与许可 / Credits & Licenses](#credits-and-licenses--署名与许可)
 
 > **v2.0.0 重大更新 / Major Release:** 32 颗恒牙全量重建为瓷感柔光对称牙列并按教材标准比例对齐咬合面；「练习」模式原生整合 **28 颗恒牙开髓教学与练习**（16 阶段车针动画、手绘开髓口自动评级、三维剖切）；自研 `endo-3` 增量差分压缩将全套离线单文件控制在 **54.7 MB**。
 
@@ -14,7 +16,7 @@
 
 这是 [Dental Scope][upstream] 的非官方教学增强 Fork，由 **段小段（ROMISUKI）** 维护。本版本在保留原版全口颅颌面三维解剖图谱的基础上，完成了**全口 32 颗恒牙的瓷感柔光重建与标准比例排牙**，并将独立的 **28 颗恒牙三维开髓教学与练习模块** 原生整合进「练习」模式，同时支持源码本地开发与**单文件离线 HTML**（中英双语，双击即用）。
 
-### 本次更新亮点（v2.0.0）
+### 本版更新：新增开髓教学与评级（v2.0.0）
 
 1. **全口 32 颗恒牙瓷感柔光重建（图谱与开髓视觉统一）**
    - 基于 ToothFairy3 配对 CBCT 分割标注（`F011` / `F025` / `F037`），采用自适应高斯 SDF 重构（`σ = 0.72 mm`）+ 100 轮 Taubin 保体积平滑，消除 CBCT 层纹与锯齿（网格二面角中位数降至 `1.13°–1.68°`）。
@@ -55,7 +57,7 @@ npm test
 # 构建常规 Web 站点（输出至 dist/）
 npm run build
 
-# 构建单文件离线 HTML（输出至 dist-offline/Dental-Scope-32牙柔光开髓一体版.html）
+# 构建单文件离线 HTML（输出至 dist-offline/口腔解剖图谱-新增开髓教学与评级.html）
 npm run build:offline
 ```
 
@@ -135,7 +137,7 @@ npm run build:offline # Standalone single-file HTML -> dist-offline/
 
 The full license texts and source notices are also bundled inside **About → Licenses / Sources** in the HTML viewer and in [public/endo/notices.txt](public/endo/notices.txt).
 
-[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.0/Dental-Scope-32-Smooth-Endo-v2.0.0.html
+[download]: https://github.com/ROMISUKI/dental-scope/releases/download/tf3-32-endo-v2.0.0/Dental-Scope-Access-Tutorial-and-Grading.html
 [release]: https://github.com/ROMISUKI/dental-scope/releases/tag/tf3-32-endo-v2.0.0
 [upstream]: https://github.com/Yoosseph/dental-scope/tree/dc5b454bb678971fef8e7f0b343c0c95771f8078
 [by-sa]: https://creativecommons.org/licenses/by-sa/4.0/

@@ -5,6 +5,7 @@
 import { UI_LANGS, LANG_NATIVE, MESSAGES, useLang, useT, type Lang } from '../i18n';
 import { actions } from '../state/store';
 import spainFlag from './flags/es.png';
+import chinaFlag from './flags/cn.svg';
 
 export function LanguageSwitcher() {
   const lang = useLang();
@@ -36,8 +37,9 @@ export function LanguageSwitcher() {
 }
 
 function Flag({ lang }: { lang: Lang }) {
-  if (lang === 'zh') return <span aria-hidden="true" style={{ fontSize: 14, fontWeight: 600 }}>中</span>;
   const common = { width: 22, height: 15, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': true, focusable: false } as const;
+  if (lang === 'zh')
+    return <svg {...common} viewBox="0 0 3 2"><image href={chinaFlag} width="3" height="2" /></svg>;
   if (lang === 'sv')
     return (
       <svg {...common} viewBox="0 0 16 10">

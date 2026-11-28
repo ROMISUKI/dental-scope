@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { tourForManifest, needsFirstVisitGuide, playTour, rememberGuideVisit, tourDelay } from '../app/tour';
+import { tourForManifest, playTour, tourDelay } from '../app/tour';
 import { navigate } from '../app/router';
 import { isCompactLayout } from '../app/viewport';
 import { DEVELOPMENT_SOURCES } from '../content/developmentAnatomy';
@@ -40,9 +40,6 @@ export function GuidedTour() {
   const open = useApp(s => s.guideOpen);
   const collapsed = useApp(s => s.guideCollapsed);
   const runId = useApp(s => s.guideRunId);
-  const ready = useApp(s => s.ready);
-  const error = useApp(s => s.error);
-  const creditsOpen = useApp(s => s.creditsOpen);
   const lang = useLang();
   const text = TOUR_TEXT[lang];
   const [index, setIndex] = useState(0);
@@ -60,7 +57,6 @@ export function GuidedTour() {
   const card = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const circle = useRef<SVGSVGElement>(null);
-  const autoChecked = useRef(false);
   // Reset the tour state when it opens or is replayed, adjusting during render
   // instead of in an effect (react.dev: "adjusting state when a prop changes").
   const [resetKey, setResetKey] = useState('');
@@ -78,18 +74,6 @@ export function GuidedTour() {
   }
   const step = tourSteps[index];
   const caption = text.steps[step.id].map(line => line.replace(/36\b/g, String(exampleFdi)));
-
-  useEffect(() => {
-    if (!ready || error || autoChecked.current) return;
-    autoChecked.current = true;
-    // A shared credits link should open quietly, without starting a tour behind it.
-    if (creditsOpen) return;
-    // Access to localStorage itself may throw (privacy modes / blocked storage).
-    let firstVisit = true;
-    try { firstVisit = needsFirstVisitGuide(localStorage); } catch { /* Show once this session. */ }
-    // someone who already switched to Quiz while the scene loaded keeps their quiz
-    if (firstVisit && getState().mode !== 'quiz') actions.startGuide();
-  }, [ready, error, creditsOpen]);
 
   const cleanScene = () => { actions.resetGuideScene(); engine.resetToStart(); };
   const close = () => {
@@ -112,7 +96,6 @@ export function GuidedTour() {
     }
     actions.resetGuideScene(true);
     engine.resetToStart();
-    try { rememberGuideVisit(localStorage); } catch { /* Storage is optional. */ }
     card.current?.querySelector<HTMLButtonElement>('button')?.focus();
 
     const demonstrate = async () => {

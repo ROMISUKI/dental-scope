@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef } from 'react';
-import { REPO_URL } from '../app/repo';
+import { DEFAULT_REPO_URL, REPO_URL } from '../app/repo';
 import { useT } from '../i18n';
 import { actions, useApp } from '../state/store';
 import { IconClose } from './icons';
@@ -133,6 +133,11 @@ export function AboutDialog() {
         ))}
       </dl> : <>
       <p>{m.aboutIntro}</p>
+      <p className="ds-credit">
+        <button type="button" aria-haspopup="dialog" onClick={() => actions.openCredits(true)}>{m.credits}</button>
+        <a href={DEFAULT_REPO_URL} target="_blank" rel="noopener noreferrer">{lang === 'zh' ? m.supportRepo : 'Support the original project'}</a>
+        <a href="https://github.com/ROMISUKI/dental-scope" target="_blank" rel="noopener noreferrer">{lang === 'zh' ? 'Star 本项目' : 'Star this project'}</a>
+      </p>
       {replacement && <section className="ds-source-note" data-testid="replacement-about"><h3>{replacementLabel(registry.manifest, lang)}</h3>{toothSourceNotes(registry.manifest, lang).map(note => <p key={note}>{note}</p>)}</section>}
       <p>
         <a href={aboutPageHref(lang)}>{m.aboutGuide}</a>

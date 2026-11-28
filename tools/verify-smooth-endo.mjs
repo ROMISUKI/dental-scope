@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '..');
-const htmlPath = resolve(root, 'dist-offline/Dental-Scope-32牙柔光开髓一体版.html');
+const htmlPath = resolve(root, 'dist-offline/口腔解剖图谱-新增开髓教学与评级.html');
 const outDir = resolve(root, 'qa-results/verify-screenshots');
 mkdirSync(outDir, { recursive: true });
 

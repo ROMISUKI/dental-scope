@@ -1,8 +1,10 @@
-# Dental Scope · ToothFairy3 32 牙版
+# 口腔解剖图谱
+
+本版更新：新增开髓教学与评级。
 
 ## 使用
 
-用新版 Windows Chrome 或 Edge 打开 `Dental-Scope-ToothFairy3-32牙版.html`。无需安装、账号、本地服务器或联网。可以将这个 HTML 单独复制到其他电脑；不要把它当成网页快捷方式。
+用新版 Windows Chrome 或 Edge 打开 `口腔解剖图谱-新增开髓教学与评级.html`。无需安装、账号、本地服务器或联网。可以将这个 HTML 单独复制到其他电脑；不要把它当成网页快捷方式。
 
 - 默认中文，可在右上角切换 English。浏览器会在可用时保存语言、主题、牙位编号和测验进度。
 - 拖动旋转，右键拖动平移，滚轮缩放；单击结构选择，双击聚焦。
@@ -44,7 +46,7 @@ npm run build:offline
 ```powershell
 node tools/verify-offline.mjs
 # 也可检查复制后的交付文件：
-node tools/verify-offline.mjs "D:\交付\Dental-Scope-ToothFairy3-32牙版.html"
+node tools/verify-offline.mjs "D:\交付\口腔解剖图谱-新增开髓教学与评级.html"
 ```
 
 验收程序调用本机已安装的 Chrome 和 Edge，在独立测试环境中以 `file://` 打开文件，并将网络设为离线；不会读取用户浏览器账号。保留真实 WebGL 绘制，逐颗检查32牙的状态提示、实际组织和已核验的三角形数量，并运行双语界面、解剖、测验、导览与阅读页流程。结果和截图位于 `qa-results/offline-文件哈希前缀/`。

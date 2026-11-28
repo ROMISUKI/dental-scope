@@ -1,35 +1,18 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { NUMBERING_LABEL, NUMBERING_SHORT, NUMBERING_SYSTEMS } from '../anatomy/notation';
-import { REPO_URL } from '../app/repo';
 import { useT } from '../i18n';
 import { actions, useApp } from '../state/store';
 import { MODES, QUIZ_MODE, switchMode } from '../modes/modes';
 import { useServices } from './context';
-import { IconClose, IconExternal, IconInfo, IconMoon, IconSearch, IconSun, IconPlay, IconChevron } from './icons';
+import { IconClose, IconInfo, IconMoon, IconSearch, IconSun, IconPlay, IconChevron } from './icons';
 import { TOUR_TEXT } from '../i18n/tour';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { replacementLabel } from '../content/toothfairy3';
 
 export function Identity() {
-  const m = useT();
-  const { registry } = useServices();
-  const lang = useApp(s => s.lang);
   return (
-    <>
-      <header className="ds-identity">
-        <h1 className="ds-title">Dental Scope</h1>
-        <p className="ds-credit">
-          <button type="button" aria-haspopup="dialog" onClick={() => actions.openCredits(true)}>{m.credits}</button>
-          {REPO_URL && (
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label={m.supportRepoAria}>
-              {m.supportRepo}
-              <IconExternal size={11} />
-            </a>
-          )}
-        </p>
-        {registry.manifest.replacement && <p className="ds-replacement-edition" data-testid="replacement-edition" aria-label={replacementLabel(registry.manifest, lang)}><span className="ds-edition-full">{replacementLabel(registry.manifest, lang)}</span><span className="ds-edition-compact">TF3 · {registry.manifest.replacement.completed.length}/32</span></p>}
-      </header>
-    </>
+    <header className="ds-identity">
+      <h1 className="ds-title" lang="zh">口腔解剖图谱</h1>
+    </header>
   );
 }
 

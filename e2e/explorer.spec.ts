@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('ds.guide.seen.v1', 'seen'));
+test('a fresh visit leaves the guide closed until playback is requested', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.ds-quiz-new:visible')).toBeVisible();
+  await expect(page.locator('.ds-tour-card')).toBeHidden();
+  await page.locator('[data-tour="replay"]:visible').click();
+  await expect(page.locator('.ds-tour-card')).toBeVisible();
 });
 
 async function searchTooth(page: Page, fdi: number) {
@@ -142,8 +146,9 @@ test('controls help is separate from anatomy sources and contributor credits', a
   await expect(about.getByRole('heading', { name: 'Anatomy sources', exact: true })).toBeVisible();
   await expect(about).toContainText('BodyParts3D');
   await expect(about.locator('.ds-keys')).toHaveCount(0);
-  await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Credits', exact: true }).click();
+  await expect(about.getByRole('link', { name: 'Star this project' })).toHaveAttribute('href', 'https://github.com/ROMISUKI/dental-scope');
+  await expect(about.getByRole('link', { name: 'Support the original project' })).toHaveAttribute('href', 'https://github.com/Yoosseph/dental-scope');
+  await about.getByRole('button', { name: 'Credits', exact: true }).click();
   const credits = page.getByRole('dialog', { name: 'Credits', exact: true });
   await expect(credits.getByRole('heading', { name: 'Engineering contributors:', exact: true })).toBeVisible();
   await expect(credits.getByRole('heading', { name: 'Dental contributors:', exact: true })).toBeVisible();

@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 /** Desktop has the segmented switch in the top bar; phones have a button in the bottom bar. */
 async function enterQuiz(page: Page) {
   await page.goto('/');
-  await page.locator('.ds-mode-switch button:visible, .ds-mobile-mode:visible').filter({ hasText: /^\s*Quiz\s*$/ }).first().click();
+  await page.locator('.ds-mode-switch button:visible, .ds-mobile-mode:visible').filter({ hasText: /^\s*Practice\s*$/ }).first().click();
   await expect(page.locator('.ds-quiz')).toBeVisible();
 }
 
@@ -74,10 +74,9 @@ test('the quiz layout keeps the title, prompt and controls clear of each other',
       const b = (await el.boundingBox())!;
       expect(b.x >= title.x + title.width || b.y >= title.y + title.height).toBe(true);
     }
-    const edition = (await page.locator('.ds-replacement-edition').boundingBox())!;
     const prompt = (await page.locator('.ds-quiz-prompt').boundingBox())!;
-    expect(edition.y + edition.height <= prompt.y).toBe(true);
-    expect(await isUncovered(page, '.ds-credit button')).toBe(true);
+    expect(title.y + title.height <= prompt.y).toBe(true);
+    expect(await isUncovered(page, '.ds-top-actions button[title="About"]')).toBe(true);
   }
 });
 

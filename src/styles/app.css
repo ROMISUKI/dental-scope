@@ -153,8 +153,6 @@ kbd {
   left: 28px;
   pointer-events: none;
 }
-.ds-replacement-edition { margin: 5px 0; max-width: 230px; font: 12px/1.4 var(--font-body); color: var(--text); }
-.ds-edition-compact { display: none; }
 .ds-source-note { margin: 10px 14px; padding: 10px; border: 1px solid var(--panel-border); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 12px; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
 .ds-source-note p { margin: 0 0 7px; }
 .ds-source-note p:last-child { margin-bottom: 0; }
@@ -3014,8 +3012,6 @@ button.ds-layer-name:hover {
    inside a short tray rather than expanding over the face. */
 @media (max-width: 600px), (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
   .ds-identity { top: calc(16px + var(--safe-top)); left: calc(10px + var(--safe-left)); }
-  .ds-edition-full { display: none; }
-  .ds-edition-compact { display: inline; }
   .ds-app.is-quiz .ds-quiz-prompt { top: calc(100px + var(--safe-top)); }
   .ds-title { font-size: 18px; }
   .ds-footer { display: none; }
